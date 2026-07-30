@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Creatip 광고 성과 대시보드 · 매체별 성과 추이 · GA 유입 분석 · 문의 전환 분석">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+<title>Creatip 광고 성과 대시보드</title>
+<style>
+:root{color-scheme:light;
+ --surface:#fcfcfb; --card:#fff; --line:#e6e5e1;
+ --ink:#0b0b0b; --ink2:#52514e; --ink3:#8a8880;
+ --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+ --up:#1f8a55; --down:#c0392b;}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+ --surface:#1a1a19; --card:#232322; --line:#3a3a37;
+ --ink:#fff; --ink2:#c3c2b7; --ink3:#8d8b82;
+ --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+ --up:#4fbe86; --down:#e66767;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);
+ font:14px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:20px}
+.wrap{max-width:1180px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.2px}
+.sub{font-size:12px;color:var(--ink3);margin:2px 0 0}
+.ctl{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select{font:inherit;font-size:13px;padding:7px 30px 7px 12px;border:1px solid var(--line);
+ border-radius:9px;background:var(--card);color:var(--ink);appearance:none;
+ background-image:linear-gradient(45deg,transparent 50%,var(--ink3) 50%),linear-gradient(135deg,var(--ink3) 50%,transparent 50%);
+ background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;padding:7px 15px;border:0;background:var(--card);color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:6px}
+.kpi{padding:14px 18px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0}
+.kpi .k{font-size:12px;color:var(--ink2);margin-bottom:5px}
+.kpi .v{font-size:25px;font-weight:700;letter-spacing:-.6px;display:flex;align-items:baseline;gap:9px}
+.kpi .d{font-size:12px;font-weight:600}
+.d.up{color:var(--up)} .d.dn{color:var(--down)} .d.na{color:var(--ink3)}
+.note{font-size:11px;color:var(--ink3);margin:8px 2px 14px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.lg{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2);cursor:pointer;user-select:none}
+.lg[aria-pressed=false]{opacity:.32}
+.sw{width:15px;height:3px;border-radius:2px}
+.chart{position:relative}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);
+ border-radius:10px;padding:9px 11px;font-size:12px;box-shadow:0 6px 22px rgba(0,0,0,.13);opacity:0;transition:opacity .1s;min-width:150px}
+.tip b{display:block;font-size:12px;margin-bottom:6px;color:var(--ink)}
+.tip .r{display:flex;align-items:center;gap:7px;justify-content:space-between;color:var(--ink2);line-height:1.7}
+.tip .r span:last-child{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:16px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600;font-size:11.5px}
+details{margin-top:14px} summary{cursor:pointer;font-size:12.5px;color:var(--ink2)}
+.foot{margin-top:18px;padding-top:13px;border-top:1px solid var(--line);
+ font-size:11px;color:var(--ink3);line-height:1.75}
+.foot b{color:var(--ink2);font-weight:600}
+.sec{margin-top:16px}
+h2{font-size:15px;margin:0 0 3px;font-weight:700;letter-spacing:-.2px}
+.lead{font-size:12.5px;color:var(--ink2);margin:0 0 14px;line-height:1.6}
+.lead b{color:var(--ink);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid2>*{min-width:0}
+.bt{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.bt th{font-size:11px;color:var(--ink2);font-weight:600;text-align:right;padding:0 8px 7px;border-bottom:1px solid var(--line)}
+.bt th:first-child{text-align:left}
+.bt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+.bt td:first-child{text-align:left;color:var(--ink)}
+.bt tr.hi td{background:color-mix(in srgb,var(--s3) 9%,transparent)}
+.bt tr.dim td:first-child{color:var(--ink3)}
+.bar{position:relative;height:15px;border-radius:3px;min-width:1px}
+.barwrap{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.barwrap span{font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+.tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:20px;
+ border:1px solid var(--line);color:var(--ink2);margin-left:6px}
+.tag.paid{background:color-mix(in srgb,var(--s4) 16%,transparent);border-color:transparent}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.role{border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+.role .stage{font-size:10.5px;font-weight:700;letter-spacing:.3px;padding:2px 8px;
+ border-radius:20px;display:inline-block;margin-bottom:8px;color:var(--card)}
+.role h3{font-size:13.5px;margin:0 0 5px;font-weight:700;color:var(--ink)}
+.role p{margin:0;font-size:12px;color:var(--ink2);line-height:1.6}
+.role .fig{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);
+ font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.role .fig b{color:var(--ink);font-weight:600}
+.caution{border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-top:14px;
+ background:color-mix(in srgb,var(--ink) 3%,transparent);font-size:12px;color:var(--ink2);line-height:1.7}
+.caution b{color:var(--ink);font-weight:600}
+.caution ul{margin:7px 0 0;padding-left:17px}
+.caution li{margin-bottom:4px}
+.bt tr.exp{cursor:pointer}
+.bt tr.exp:hover td{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.bt tr.exp td:first-child::before{content:'▸';display:inline-block;width:13px;color:var(--ink3);font-size:10px}
+.bt tr.exp.open td:first-child::before{content:'▾'}
+.bt tr.drill td{background:color-mix(in srgb,var(--s1) 5%,transparent);padding:10px 8px 12px}
+.dl{display:grid;gap:5px;max-width:560px}
+.dl .row{display:grid;grid-template-columns:minmax(0,1fr) 100px 104px;align-items:center;gap:10px;font-size:12px}
+.dl .row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl .row .nm{color:var(--ink2)}
+.dl .row .bb{height:9px;border-radius:3px}
+.dl .row .vv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.dl .cap{font-size:11px;color:var(--ink3);margin-bottom:2px}
+.src{font-size:11.5px;color:var(--ink2)}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.mini{font-size:11.5px;color:var(--ink3);margin-top:3px}
+.callout{border-left:3px solid var(--s2);padding:9px 13px;margin:14px 0 0;
+ background:color-mix(in srgb,var(--s2) 6%,transparent);border-radius:0 8px 8px 0;
+ font-size:12.5px;color:var(--ink2);line-height:1.65}
+.callout b{color:var(--ink)}
+.hero{padding:20px 22px 18px}
+.hero h1{font-size:17px;margin-bottom:2px}
+.hero .when{font-size:12px;color:var(--ink3);margin:0 0 14px}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pts li{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;line-height:1.62;color:var(--ink2)}
+.pts b{color:var(--ink);font-weight:600}
+.pts .no{flex:0 0 20px;height:20px;border-radius:6px;background:var(--ink);color:var(--card);
+ font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pts .no.w{background:var(--s2)}
+@media (max-width:760px){
+ .scrollx table.bt{min-width:620px}
+ .roles{grid-template-columns:1fr}
+ .hero{padding:15px 14px}
+ .pts li{font-size:12.5px;gap:9px}
+ .grid2{grid-template-columns:1fr;gap:16px}
+ body{padding:10px}
+ .card{padding:15px 14px;border-radius:11px}
+ .top{gap:10px}
+ .ctl{margin-left:0;width:100%}
+ select{flex:1;min-width:0}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .kpi{border-bottom:1px solid var(--line)}
+ .kpi:nth-child(2n){border-right:0}
+ .kpi:nth-child(n+3){border-bottom:0}
+ .kpi .v{font-size:19px;gap:6px}
+ .legend{gap:12px}
+}
+@media print{
+ body{padding:0;background:#fff}
+ .card{border:0;padding:0}
+ .ctl{display:none}
+ details{display:none}
+ .kpis{break-inside:avoid}
+}
+</style></head><body><div class="wrap">
+<div class="card hero">
+ <h1>이번 주 요약</h1>
+<p class="when">Creatip 광고 · 광고 성과 2026-07-01 ~ 07-28 · GA 2026-05-01 ~ 07-28 (3개월) · 광고비 VAT 미포함</p>
+ <ul class="pts" id="sum"></ul>
+</div>
+<div class="card sec">
+<div class="top">
+ <div><h1>성과 추이</h1><div class="sub">Creatip 광고 · 2026-07-01 ~ 07-28 · 비용 VAT 미포함</div></div>
+ <div class="ctl">
+  <select id="m"></select>
+  <div class="seg"><button id="bD" aria-pressed="true">일별</button><button id="bW" aria-pressed="false">주차별</button></div>
+ </div>
+</div>
+<div class="kpis" id="kpi"></div>
+<div class="note">증감률은 4주차(7/22~28) 대비 3주차(7/15~21) · 선 높이는 지표별 최대값을 100으로 환산한 지수 (실제 값은 점 위에 마우스를 올리면 표시)</div>
+<div class="chart"><svg id="sv" viewBox="0 0 980 340" preserveAspectRatio="xMidYMid meet"></svg><div class="tip" id="tp"></div></div>
+<div class="legend" id="lg"></div>
+<details><summary>표로 보기</summary><div style="overflow-x:auto"><table id="tb"></table></div></details>
+</div></div>
+
+<div class="card sec">
+<h2>GA 3개월 추이 (5월 ~ 7/28)</h2>
+<p class="lead">활성 사용자 기준입니다. 7월은 7/1~7/28로 잘라 집계했습니다. <b>지역 행을 누르면</b> 그 지역이 어느 매체를 타고 들어왔는지 펼쳐집니다.</p>
+
+<h2 style="font-size:13px">기기 구성</h2>
+<div class="scrollx"><table class="bt" id="td"></table></div>
+
+<div style="display:flex;align-items:center;gap:10px;margin:22px 0 4px">
+ <h2 style="font-size:13px;margin:0">지역 TOP 20</h2>
+ <select id="gm" style="padding:5px 26px 5px 10px;font-size:12px"></select>
+</div>
+<div class="scrollx"><table class="bt" id="tg"></table></div>
+
+<div class="caution" id="cau"></div>
+</div>
+
+<div class="card sec">
+<h2>문의 전환 분석 — 어디서 실제 접수가 나오나 <span style="font-size:12px;font-weight:500;color:var(--ink3)">7월 기준</span></h2>
+<p class="lead">GA 전환은 두 단계입니다. <b>CTA 클릭</b>은 '문의하기' 버튼을 누른 것,
+<b>폼 제출</b>은 실제로 접수를 완료한 것입니다. 두 지표가 보는 구간이 달라 나눠서 봅니다.
+아래 수치는 모두 <b>7월(7/1~7/28)</b> 기준이며, 폼 제출 전체 30건 중 유료 광고 유입이 7건입니다.</p>
+
+<div class="grid2">
+ <div>
+  <h2 style="font-size:13px">유료 매체별 CTA 클릭 → 폼 제출</h2>
+  <div class="scrollx"><table class="bt" id="t1"></table></div>
+ </div>
+ <div>
+  <h2 style="font-size:13px">폼 제출 30건의 출처</h2>
+  <div class="scrollx"><table class="bt" id="t2"></table></div>
+ </div>
+</div>
+
+<div class="callout" id="c1"></div>
+
+<h2 style="margin-top:22px;font-size:13px">매체별 역할</h2>
+<p class="lead">퍼널 위치가 서로 다릅니다. 각 매체가 맡은 구간에서 어떤 몫을 해내고 있는지 정리했습니다.</p>
+<div class="roles" id="rl"></div>
+
+<h2 style="margin-top:22px;font-size:13px">네이버 파워링크 — 광고그룹별 비용 대비 폼 제출</h2>
+<p class="lead">GA에 키워드 차원이 없어 utm_content(=광고그룹)까지만 내려갑니다.
+막대 길이는 집행 비용, 오른쪽은 폼 제출 건수와 건당 단가입니다. 접수가 발생한 그룹을 위쪽에 모았습니다.</p>
+<div class="scrollx"><table class="bt" id="t3"></table></div>
+<div class="callout" id="c2"></div>
+
+<div class="foot">
+ <b>데이터 기준</b> 2026-07-01 ~ 07-28 (주차 구분: 수요일 시작) · 광고비 VAT 미포함<br>
+ <b>출처</b> 구글 애즈 · 네이버 검색광고 · ChatGPT Ads · LinkedIn · Meta 각 매체 리포트<br>
+ <b>참고</b> 네이버 브랜드검색은 정액제라 계약 금액(1,400,000원)을 반영했고, 노출·클릭 대비 CPM/CPC는 해석에 주의가 필요합니다.<br>
+ 작성 크리에이팁 · 문의 yookyong.lee@creatip.co.kr
+</div>
+</div></div>
+<script>
+const D={"names": ["전체", "구글 PMAX", "구글 키워드", "네이버 브랜드검색", "네이버 파워링크", "GPT DA", "링크드인 DA (라인)", "메타 DA (라인)", "메타 DA (AEO)", "링크드인 DA (AEO)"], "daily": {"labels": ["7/1", "7/2", "7/3", "7/4", "7/5", "7/6", "7/7", "7/8", "7/9", "7/10", "7/11", "7/12", "7/13", "7/14", "7/15", "7/16", "7/17", "7/18", "7/19", "7/20", "7/21", "7/22", "7/23", "7/24", "7/25", "7/26", "7/27", "7/28"], "cost": [[500617, 0, 75877, 64367, 360373, 0, 0, 0, 0, 0], [538971, 0, 72566, 64367, 394921, 7117, 0, 0, 0, 0], [518809, 0, 54727, 64367, 389660, 10055, 0, 0, 0, 0], [114687, 0, 0, 32184, 69375, 13128, 0, 0, 0, 0], [398143, 0, 238843, 64367, 90183, 4750, 0, 0, 0, 0], [664642, 0, 200074, 48276, 400746, 15546, 0, 0, 0, 0], [543279, 0, 172669, 48276, 311184, 11150, 0, 0, 0, 0], [735076, 29018, 198392, 64368, 418298, 25000, 0, 0, 0, 0], [594442, 4023, 162233, 48276, 354910, 25000, 0, 0, 0, 0], [554985, 23422, 96248, 64368, 347870, 23077, 0, 0, 0, 0], [301138, 22273, 0, 48276, 220949, 9640, 0, 0, 0, 0], [435895, 50413, 130574, 48276, 189632, 17000, 0, 0, 0, 0], [662702, 53332, 184236, 64368, 336115, 24651, 0, 0, 0, 0], [708729, 109067, 134270, 32184, 417140, 16068, 0, 0, 0, 0], [843260, 44619, 123519, 48276, 369113, 25000, 116301, 0, 0, 116432], [676004, 46117, 117334, 64368, 167673, 20960, 116511, 0, 26108, 116933], [490083, 29930, 65795, 32184, 171629, 7394, 68645, 0, 47384, 67122], [354596, 0, 60731, 32184, 110401, 15239, 41672, 0, 52643, 41726], [314676, 0, 29535, 32184, 96116, 16419, 42557, 0, 55308, 42557], [446267, 0, 104715, 48276, 158246, 22132, 34652, 0, 45011, 33235], [717035, 105413, 205169, 48276, 207706, 33201, 33356, 0, 48738, 35176], [691698, 143735, 147248, 48276, 251133, 16627, 20052, 0, 43845, 20782], [686388, 109419, 132297, 64368, 246432, 34063, 15000, 16440, 53609, 14760], [697498, 98250, 203643, 32184, 162830, 51000, 14011, 72146, 49084, 14350], [418761, 63187, 176530, 32184, 9924, 50491, 10424, 37770, 27891, 10360], [159355, 961, 30350, 48276, 70, 37000, 10401, 11599, 10784, 9914], [192730, 10042, 37756, 64368, 11712, 25000, 11328, 9797, 10188, 12539], [174062, 13944, 33492, 48276, 11404, 25000, 11326, 9544, 9977, 11099]], "impr": [[3820, 0, 125, 37, 3653, 5, 0, 0, 0, 0], [3503, 0, 187, 35, 2209, 1072, 0, 0, 0, 0], [3990, 0, 174, 14, 2085, 1717, 0, 0, 0, 0], [4623, 0, 2, 5, 1718, 2898, 0, 0, 0, 0], [2729, 0, 509, 8, 1746, 466, 0, 0, 0, 0], [5321, 0, 707, 27, 2862, 1725, 0, 0, 0, 0], [5554, 1, 906, 17, 2876, 1754, 0, 0, 0, 0], [13508, 6218, 1084, 33, 3442, 2731, 0, 0, 0, 0], [9535, 861, 1011, 24, 4697, 2942, 0, 0, 0, 0], [16148, 1334, 995, 30, 10800, 2989, 0, 0, 0, 0], [16022, 2562, 0, 10, 12142, 1308, 0, 0, 0, 0], [19238, 6926, 584, 6, 9585, 2137, 0, 0, 0, 0], [30884, 14263, 1493, 21, 11978, 3129, 0, 0, 0, 0], [12106, 2156, 1582, 48, 6481, 1839, 0, 0, 0, 0], [18231, 4105, 798, 17, 2321, 2638, 3761, 0, 0, 4591], [28850, 5544, 895, 25, 5581, 1935, 3189, 0, 9051, 2630], [34694, 5648, 399, 4, 9743, 604, 1403, 0, 14714, 2179], [34763, 0, 242, 4, 12105, 1143, 1224, 0, 19413, 632], [93737, 0, 243, 3, 12687, 1137, 1428, 0, 76229, 2010], [30664, 1, 381, 23, 9701, 2265, 1263, 0, 15407, 1623], [47924, 11588, 741, 33, 11634, 3463, 1363, 0, 17769, 1333], [61589, 33687, 1031, 25, 7415, 1566, 786, 0, 16105, 974], [60359, 15612, 1012, 23, 6931, 2326, 545, 6368, 26778, 764], [59861, 6581, 1760, 15, 5133, 1465, 475, 23513, 20536, 383], [32346, 5485, 850, 4, 1671, 1227, 348, 11275, 10730, 756], [8811, 85, 229, 10, 339, 1068, 378, 2721, 3528, 453], [15251, 4780, 290, 13, 1227, 1019, 371, 3462, 3554, 535], [13093, 5287, 184, 27, 750, 1172, 446, 2779, 1917, 531]], "click": [[53, 0, 6, 13, 34, 0, 0, 0, 0, 0], [104, 0, 7, 20, 40, 37, 0, 0, 0, 0], [94, 0, 5, 7, 31, 51, 0, 0, 0, 0], [81, 0, 0, 3, 11, 67, 0, 0, 0, 0], [68, 0, 27, 4, 13, 24, 0, 0, 0, 0], [152, 0, 35, 9, 29, 79, 0, 0, 0, 0], [127, 0, 28, 7, 35, 57, 0, 0, 0, 0], [395, 195, 43, 12, 34, 111, 0, 0, 0, 0], [204, 25, 30, 7, 36, 106, 0, 0, 0, 0], [197, 32, 23, 7, 36, 99, 0, 0, 0, 0], [128, 61, 0, 2, 26, 39, 0, 0, 0, 0], [274, 162, 19, 0, 25, 68, 0, 0, 0, 0], [477, 304, 34, 2, 37, 100, 0, 0, 0, 0], [264, 99, 37, 23, 39, 66, 0, 0, 0, 0], [346, 135, 28, 6, 30, 103, 15, 0, 0, 29], [557, 290, 26, 11, 17, 85, 20, 0, 84, 24], [593, 329, 14, 0, 17, 30, 10, 0, 167, 26], [293, 0, 15, 1, 12, 61, 6, 0, 191, 7], [359, 0, 7, 2, 11, 66, 13, 0, 240, 20], [287, 0, 8, 11, 15, 89, 9, 0, 140, 15], [618, 247, 36, 15, 24, 134, 9, 0, 147, 6], [802, 516, 27, 8, 24, 67, 3, 0, 153, 4], [749, 364, 20, 7, 25, 72, 4, 60, 193, 4], [791, 234, 35, 5, 17, 63, 2, 259, 174, 2], [509, 193, 31, 0, 1, 48, 2, 132, 98, 4], [152, 3, 10, 3, 1, 31, 5, 48, 46, 5], [235, 105, 8, 5, 1, 30, 2, 33, 48, 3], [232, 102, 9, 13, 2, 33, 3, 38, 32, 0]]}, "weekly": {"labels": ["1주차", "2주차", "3주차", "4주차"], "cost": [[3279150, 0, 814756, 386207, 2016441, 61746, 0, 0, 0, 0], [3992967, 291549, 905953, 370115, 2284914, 140436, 0, 0, 0, 0], [3841921, 226078, 706798, 305747, 1280885, 140346, 453694, 0, 275192, 453181], [3020490, 439538, 761316, 337931, 693505, 239180, 92542, 157296, 205378, 93804]], "impr": [[29540, 1, 2610, 143, 17149, 9637, 0, 0, 0, 0], [117441, 34320, 6749, 172, 59125, 17075, 0, 0, 0, 0], [288863, 26886, 3699, 109, 63772, 13185, 13631, 0, 152583, 14998], [251310, 71517, 5356, 117, 23466, 9843, 3349, 50118, 83148, 4396]], "click": [[679, 0, 108, 63, 193, 315, 0, 0, 0, 0], [1939, 878, 186, 53, 233, 589, 0, 0, 0, 0], [3053, 1001, 134, 46, 126, 568, 82, 0, 969, 127], [3470, 1517, 140, 41, 71, 344, 21, 570, 744, 22]]}};
+const S=[{k:'cost',n:'지출',c:'--s1',f:v=>'₩'+v.toLocaleString()},
+         {k:'impr',n:'노출',c:'--s2',f:v=>v.toLocaleString()},
+         {k:'click',n:'클릭',c:'--s3',f:v=>v.toLocaleString()},
+         {k:'cpc', n:'CPC', c:'--s4',f:v=>v?'₩'+Math.round(v).toLocaleString():'-'}];
+let mi=0, unit='daily', on=[1,1,1,1];
+const cv=c=>getComputedStyle(document.documentElement).getPropertyValue(c).trim();
+const sel=document.getElementById('m');
+D.names.forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=n;sel.appendChild(o)});
+sel.onchange=e=>{mi=+e.target.value;draw()};
+document.getElementById('bD').onclick=()=>setU('daily');
+document.getElementById('bW').onclick=()=>setU('weekly');
+function setU(u){unit=u;bD.ariaPressed=u==='daily';bW.ariaPressed=u==='weekly';draw()}
+
+function series(){
+  const b=D[unit], out={};
+  S.forEach(s=>{ out[s.k]= s.k==='cpc'
+    ? b.cost.map((r,i)=> b.click[i][mi]? r[mi]/b.click[i][mi] : 0)
+    : b[s.k].map(r=>r[mi]); });
+  return {labels:b.labels, v:out};
+}
+function delta(k){
+  const w=D.weekly, g=r=>r[mi];
+  const cur=k==='cpc'? (g(w.click[3])? g(w.cost[3])/g(w.click[3]):0) : g(w[k][3]);
+  const pre=k==='cpc'? (g(w.click[2])? g(w.cost[2])/g(w.click[2]):0) : g(w[k][2]);
+  return pre? cur/pre-1 : null;
+}
+function draw(){
+  const {labels,v}=series();
+  document.getElementById('kpi').innerHTML=S.map(s=>{
+    const t = s.k==='cpc' ? (v.click.reduce((a,b)=>a+b,0)? v.cost.reduce((a,b)=>a+b,0)/v.click.reduce((a,b)=>a+b,0):0)
+                          : v[s.k].reduce((a,b)=>a+b,0);
+    const d=delta(s.k);
+    const cls=d===null?'na':(d>0?'up':'dn'), ar=d===null?'':(d>0?'▲':'▼');
+    return `<div class="kpi"><div class="k">${s.n}</div><div class="v">${s.f(t)}
+      <span class="d ${cls}">${d===null?'—':ar+' '+Math.abs(d*100).toFixed(1)+'%'}</span></div></div>`}).join('');
+
+  const W=980,H=340,L=14,R=14,T=18,B=44, iw=W-L-R, ih=H-T-B;
+  const n=labels.length, X=i=> n===1? L+iw/2 : L+iw*i/(n-1);
+  const mx={}; S.forEach(s=>mx[s.k]=Math.max(...v[s.k],0)||1);
+  const Y=(k,val)=> T+ih-(val/mx[k])*ih*0.92;
+  let g=`<g stroke="${cv('--line')}" stroke-width="1">`;
+  for(let i=0;i<=4;i++){const y=T+ih*i/4;g+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/>`}
+  g+='</g>';
+  const maxLab = window.innerWidth<760?6:14;
+  const step= n>maxLab?Math.ceil(n/maxLab):1;
+  g+=labels.map((l,i)=> i%step?'':`<text x="${X(i)}" y="${H-B+20}" font-size="11" fill="${cv('--ink3')}" text-anchor="middle">${l}</text>`).join('');
+  S.forEach((s,si)=>{ if(!on[si])return; const c=cv(s.c);
+    g+=`<path fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="${
+      v[s.k].map((val,i)=>(i?'L':'M')+X(i)+' '+Y(s.k,val)).join(' ')}"/>`;
+    g+=v[s.k].map((val,i)=>`<circle cx="${X(i)}" cy="${Y(s.k,val)}" r="3.6" fill="${c}" stroke="${cv('--card')}" stroke-width="1.6"/>`).join('');});
+  g+=`<g id="hit">`+labels.map((l,i)=>`<rect x="${X(i)-iw/(2*Math.max(n-1,1))}" y="${T}" width="${iw/Math.max(n-1,1)}" height="${ih}" fill="transparent" data-i="${i}"/>`).join('')+`</g>`;
+  g+=`<line id="ch" pointer-events="none" x1="0" y1="${T}" x2="0" y2="${T+ih}" stroke="${cv('--ink3')}" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>`;
+  document.getElementById('sv').innerHTML=g;
+
+  document.getElementById('lg').innerHTML=S.map((s,i)=>
+    `<span class="lg" data-i="${i}" aria-pressed="${!!on[i]}"><span class="sw" style="background:${cv(s.c)}"></span>${s.n}</span>`).join('');
+  document.querySelectorAll('.lg').forEach(e=>e.onclick=()=>{const i=+e.dataset.i;
+    if(on.filter(Boolean).length===1&&on[i])return; on[i]=on[i]?0:1;draw()});
+
+  document.getElementById('tb').innerHTML='<thead><tr><th>구분</th>'+S.map(s=>`<th>${s.n}</th>`).join('')+'</tr></thead><tbody>'+
+    labels.map((l,i)=>`<tr><td>${l}</td>`+S.map(s=>`<td>${s.f(v[s.k][i])}</td>`).join('')+'</tr>').join('')+'</tbody>';
+
+  const sv=document.getElementById('sv'),tp=document.getElementById('tp'),ch=document.getElementById('ch');
+  sv.querySelectorAll('#hit rect').forEach(r=>{
+    r.onmouseenter=ev=>{const i=+r.dataset.i, px=X(i);
+      ch.setAttribute('x1',px);ch.setAttribute('x2',px);ch.setAttribute('opacity','.6');
+      tp.innerHTML=`<b>${labels[i]}</b>`+S.map((s,si)=>on[si]?
+        `<div class="r"><span><span class="sw" style="display:inline-block;background:${cv(s.c)}"></span> ${s.n}</span><span>${s.f(v[s.k][i])}</span></div>`:'').join('');
+      const rc=sv.getBoundingClientRect(), sc=rc.width/W;
+      tp.style.opacity=1;
+      tp.style.left=Math.min(Math.max(px*sc-75,0),rc.width-165)+'px';
+      tp.style.top=(T*sc+8)+'px';};
+    r.onmouseleave=()=>{tp.style.opacity=0;ch.setAttribute('opacity','0')};
+    r.ontouchstart=ev=>{r.onmouseenter(ev)};});
+}
+const M={"months": [{"m": "2026-05", "label": "5월", "days": 31, "session": 11100, "cta": 0, "cta_tracked": false, "form": 243, "form_ex": 41, "p_session": 5203, "p_form": 7}, {"m": "2026-06", "label": "6월", "days": 30, "session": 5869, "cta": 0, "cta_tracked": false, "form": 83, "form_ex": 52, "p_session": 1797, "p_form": 17}, {"m": "2026-07", "label": "7월", "days": 28, "session": 9159, "cta": 314, "cta_tracked": true, "form": 30, "form_ex": 30, "p_session": 5101, "p_form": 7}], "device": [{"label": "5월", "mobile": 6990, "desktop": 3239, "tablet": 119, "total": 10347}, {"label": "6월", "mobile": 1699, "desktop": 3809, "tablet": 78, "total": 5584}, {"label": "7월", "mobile": 4260, "desktop": 3786, "tablet": 199, "total": 8230}], "regions": [{"name": "Seoul", "v": [2001, 1278, 1933], "t": 5212}, {"name": "Singapore", "v": [863, 19, 930], "t": 1812}, {"name": "(not set)", "v": [466, 785, 353], "t": 1604}, {"name": "Incheon", "v": [320, 291, 226], "t": 837}, {"name": "Busan", "v": [403, 149, 260], "t": 812}, {"name": "Hong Kong", "v": [47, 7, 538], "t": 592}], "region_total": 24161, "odd": "google / search", "regionsAll": [{"name": "(not set)", "v": [466, 785, 353], "t": 1604}, {"name": "Andong-si", "v": [83, 15, 6], "t": 104}, {"name": "Anyang-si", "v": [64, 27, 35], "t": 126}, {"name": "Beijing", "v": [2, 39, 15], "t": 56}, {"name": "Bucheon-si", "v": [55, 47, 40], "t": 142}, {"name": "Busan", "v": [403, 149, 260], "t": 812}, {"name": "Changwon-si", "v": [57, 23, 49], "t": 129}, {"name": "Cheonan-si", "v": [103, 24, 89], "t": 216}, {"name": "Chiyoda City", "v": [31, 28, 25], "t": 84}, {"name": "Daegu", "v": [190, 48, 81], "t": 319}, {"name": "Daejeon", "v": [117, 55, 112], "t": 284}, {"name": "Des Moines", "v": [2, 11, 41], "t": 54}, {"name": "Gimpo-si", "v": [88, 32, 63], "t": 183}, {"name": "Goyang-si", "v": [73, 63, 84], "t": 220}, {"name": "Guangzhou", "v": [9, 104, 32], "t": 145}, {"name": "Gwangju", "v": [70, 24, 31], "t": 125}, {"name": "Hong Kong", "v": [47, 7, 538], "t": 592}, {"name": "Hwaseong-si", "v": [66, 31, 39], "t": 136}, {"name": "Incheon", "v": [320, 291, 226], "t": 837}, {"name": "Jeju-si", "v": [23, 37, 11], "t": 71}, {"name": "Kyoto", "v": [82, 12, 6], "t": 100}, {"name": "Los Angeles", "v": [8, 7, 52], "t": 67}, {"name": "Minato City", "v": [69, 73, 82], "t": 224}, {"name": "Muju-gun", "v": [30, 68, 37], "t": 135}, {"name": "Nagoya", "v": [89, 10, 3], "t": 102}, {"name": "Namyangju-si", "v": [87, 20, 24], "t": 131}, {"name": "New York", "v": [11, 24, 104], "t": 139}, {"name": "Osaka", "v": [209, 52, 28], "t": 289}, {"name": "Paju-si", "v": [40, 18, 41], "t": 99}, {"name": "Pohang-si", "v": [31, 14, 36], "t": 81}, {"name": "Seongnam-si", "v": [61, 32, 93], "t": 186}, {"name": "Seoul", "v": [2001, 1278, 1933], "t": 5212}, {"name": "Setagaya City", "v": [61, 18, 38], "t": 117}, {"name": "Shanghai", "v": [14, 35, 9], "t": 58}, {"name": "Shenzhen", "v": [22, 203, 24], "t": 249}, {"name": "Shinjuku City", "v": [46, 37, 36], "t": 119}, {"name": "Singapore", "v": [863, 19, 930], "t": 1812}, {"name": "Suwon-si", "v": [80, 60, 74], "t": 214}, {"name": "Suzhou", "v": [0, 124, 41], "t": 165}, {"name": "Uijeongbu-si", "v": [61, 10, 15], "t": 86}, {"name": "Ulsan", "v": [62, 16, 32], "t": 110}, {"name": "Yokohama", "v": [126, 38, 13], "t": 177}, {"name": "Yongin-si", "v": [56, 43, 51], "t": 150}, {"name": "Zhuhai", "v": [104, 190, 7], "t": 301}], "monthTotals": [10347, 5584, 8230], "regionCount": 1888, "regionSrc": {"(not set)": {"0": [["(direct) / (none)", 318], ["meta / da", 70], ["(not set)", 28], ["google / organic", 15], ["google / cpc", 5], ["google / search", 3]], "1": [["(direct) / (none)", 610], ["(not set)", 63], ["google / cpc", 42], ["google / sa", 26], ["google / organic", 14], ["meta / da", 5]], "2": [["(direct) / (none)", 194], ["google / cpc", 80], ["google / organic", 23], ["google / pmax", 8], ["(not set)", 7], ["LINKEDIN / linkedin", 6]], "-1": [["(direct) / (none)", 1122], ["google / cpc", 127], ["(not set)", 98], ["meta / da", 75], ["google / organic", 52], ["google / sa", 31]]}, "Andong-si": {"0": [["google / cpc", 78], ["meta / da", 5]], "1": [["google / cpc", 15]], "2": [["META / META", 2], ["naver / sa", 2], ["LINKEDIN / META", 1], ["chatgpt / sa", 1]], "-1": [["google / cpc", 93], ["meta / da", 5], ["naver / sa", 2], ["META / META", 2], ["LINKEDIN / META", 1], ["chatgpt / sa", 1]]}, "Anyang-si": {"0": [["meta / da", 30], ["google / cpc", 23], ["naver / sa", 4], ["jobkorea.co.kr / referral", 3], ["(direct) / (none)", 2], ["google / organic", 1]], "1": [["naver / sa", 9], ["meta / da", 6], ["(direct) / (none)", 6], ["google / cpc", 3], ["chatgpt / sa", 1], ["m.search.naver.com / referral", 1]], "2": [["chatgpt / sa", 12], ["(direct) / (none)", 6], ["google / organic", 5], ["naver / sa", 5], ["META / META", 2], ["jobkorea.co.kr / referral", 2]], "-1": [["meta / da", 36], ["google / cpc", 27], ["naver / sa", 18], ["(direct) / (none)", 14], ["chatgpt / sa", 13], ["google / organic", 6]]}, "Beijing": {"0": [["(direct) / (none)", 1], ["naver / sa", 1]], "1": [["(direct) / (none)", 31], ["(not set)", 3], ["clutch.co / referral", 3], ["agencysource.com / referral", 1], ["google / cpc", 1]], "2": [["(direct) / (none)", 11], ["gemini.google.com / ai-assistant", 2], ["(not set)", 1], ["agencysource.com / referral", 1]], "-1": [["(direct) / (none)", 43], ["(not set)", 4], ["clutch.co / referral", 3], ["agencysource.com / referral", 2], ["gemini.google.com / ai-assistant", 2], ["google / cpc", 1]]}, "Bucheon-si": {"0": [["google / cpc", 24], ["meta / da", 15], ["google / organic", 7], ["jobkorea.co.kr / referral", 3], ["naver / sa", 3], ["(direct) / (none)", 1]], "1": [["naver / sa", 15], ["google / cpc", 11], ["(direct) / (none)", 8], ["meta / da", 6], ["NAVER / brandsearch", 3], ["google / organic", 2]], "2": [["chatgpt / sa", 18], ["naver / sa", 6], ["jobkorea.co.kr / referral", 4], ["(direct) / (none)", 3], ["NAVER / brandsearch", 3], ["google / organic", 3]], "-1": [["google / cpc", 35], ["naver / sa", 24], ["meta / da", 21], ["chatgpt / sa", 18], ["google / organic", 12], ["(direct) / (none)", 12]]}, "Busan": {"0": [["google / cpc", 187], ["meta / da", 144], ["naver / sa", 17], ["(direct) / (none)", 16], ["google / organic", 10], ["naver / organic", 9]], "1": [["google / cpc", 38], ["naver / sa", 35], ["meta / da", 19], ["(direct) / (none)", 16], ["chatgpt / sa", 15], ["NAVER / brandsearch", 7]], "2": [["chatgpt / sa", 151], ["naver / sa", 39], ["META / META", 18], ["(direct) / (none)", 15], ["google / organic", 10], ["m.search.naver.com / referral", 6]], "-1": [["google / cpc", 225], ["chatgpt / sa", 166], ["meta / da", 163], ["naver / sa", 91], ["(direct) / (none)", 47], ["google / organic", 23]]}, "Changwon-si": {"0": [["google / cpc", 25], ["meta / da", 15], ["(direct) / (none)", 4], ["jobkorea.co.kr / referral", 3], ["google / organic", 3], ["(not set)", 2]], "1": [["(direct) / (none)", 6], ["jobkorea.co.kr / referral", 5], ["google / cpc", 3], ["naver / sa", 3], ["meta / da", 2], ["NAVER / brandsearch", 1]], "2": [["chatgpt / sa", 33], ["(direct) / (none)", 8], ["google / organic", 4], ["naver / sa", 2], ["META / META", 1], ["m.search.naver.com / referral", 1]], "-1": [["chatgpt / sa", 34], ["google / cpc", 28], ["(direct) / (none)", 18], ["meta / da", 17], ["jobkorea.co.kr / referral", 8], ["google / organic", 7]]}, "Cheonan-si": {"0": [["meta / da", 57], ["google / cpc", 26], ["naver / sa", 9], ["(direct) / (none)", 6], ["naver / organic", 2], ["(data not available)", 1]], "1": [["naver / sa", 6], ["google / cpc", 5], ["google / organic", 4], ["meta / da", 4], ["chatgpt / sa", 2], ["youth.seoul.go.kr / referral", 2]], "2": [["chatgpt / sa", 52], ["(direct) / (none)", 8], ["naver / sa", 6], ["jobkorea.co.kr / referral", 5], ["NAVER / brandsearch", 3], ["google / organic", 3]], "-1": [["meta / da", 61], ["chatgpt / sa", 54], ["google / cpc", 32], ["naver / sa", 21], ["(direct) / (none)", 14], ["google / organic", 8]]}, "Chiyoda City": {"0": [["meta / da", 9], ["(direct) / (none)", 8], ["google / cpc", 4], ["wantedly.com / referral", 2], ["google / organic", 2], ["naver / organic", 2]], "1": [["(direct) / (none)", 13], ["google / organic", 5], ["google / cpc", 4], ["naver / sa", 2], ["NAVER / brandsearch", 1], ["ig / social", 1]], "2": [["google / organic", 11], ["(direct) / (none)", 7], ["linkedin.com / referral", 3], ["bing / organic", 1], ["ig / social", 1], ["lisse.lightning.force.com / referral", 1]], "-1": [["(direct) / (none)", 28], ["google / organic", 18], ["meta / da", 10], ["google / cpc", 8], ["linkedin.com / referral", 3], ["wantedly.com / referral", 3]]}, "Daegu": {"0": [["google / cpc", 105], ["meta / da", 72], ["naver / sa", 7], ["(direct) / (none)", 4], ["NAVER / brandsearch", 1], ["youth.seoul.go.kr / referral", 1]], "1": [["naver / sa", 21], ["meta / da", 8], ["google / cpc", 7], ["naver / organic", 4], ["chatgpt / sa", 2], ["m.search.naver.com / referral", 2]], "2": [["chatgpt / sa", 42], ["naver / sa", 13], ["META / META", 7], ["(direct) / (none)", 5], ["NAVER / brandsearch", 4], ["naver / organic", 3]], "-1": [["google / cpc", 113], ["meta / da", 80], ["chatgpt / sa", 44], ["naver / sa", 41], ["(direct) / (none)", 10], ["META / META", 7]]}, "Daejeon": {"0": [["meta / da", 47], ["google / cpc", 38], ["google / organic", 6], ["naver / sa", 5], ["youth.seoul.go.kr / referral", 5], ["(direct) / (none)", 3]], "1": [["naver / sa", 21], ["google / organic", 7], ["meta / da", 5], ["(direct) / (none)", 5], ["google / cpc", 4], ["jobkorea.co.kr / referral", 4]], "2": [["chatgpt / sa", 75], ["naver / sa", 13], ["(direct) / (none)", 9], ["google / organic", 3], ["(not set)", 3], ["jobkorea.co.kr / referral", 3]], "-1": [["chatgpt / sa", 77], ["meta / da", 52], ["google / cpc", 42], ["naver / sa", 39], ["(direct) / (none)", 17], ["google / organic", 16]]}, "Des Moines": {"0": [["(direct) / (none)", 2]], "1": [["(direct) / (none)", 11]], "2": [["(direct) / (none)", 41]], "-1": [["(direct) / (none)", 54]]}, "Gimpo-si": {"0": [["google / cpc", 50], ["meta / da", 16], ["(direct) / (none)", 4], ["naver / sa", 4], ["youth.seoul.go.kr / referral", 3], ["naver / organic", 3]], "1": [["google / cpc", 12], ["naver / sa", 8], ["(direct) / (none)", 4], ["google / organic", 2], ["jobkorea.co.kr / referral", 2], ["creatip.co.kr / referral", 1]], "2": [["chatgpt / sa", 35], ["(direct) / (none)", 7], ["google / organic", 4], ["naver / sa", 4], ["META / META", 3], ["jobkorea.co.kr / referral", 2]], "-1": [["google / cpc", 62], ["chatgpt / sa", 36], ["meta / da", 17], ["naver / sa", 16], ["(direct) / (none)", 15], ["google / organic", 8]]}, "Goyang-si": {"0": [["google / cpc", 25], ["meta / da", 24], ["naver / organic", 7], ["(direct) / (none)", 7], ["jobkorea.co.kr / referral", 3], ["naver / sa", 2]], "1": [["naver / sa", 12], ["meta / da", 12], ["(direct) / (none)", 9], ["google / cpc", 9], ["chatgpt / sa", 6], ["google / organic", 3]], "2": [["chatgpt / sa", 40], ["google / organic", 11], ["naver / sa", 8], ["(direct) / (none)", 6], ["jobkorea.co.kr / referral", 4], ["naver / organic", 4]], "-1": [["chatgpt / sa", 46], ["meta / da", 36], ["google / cpc", 34], ["(direct) / (none)", 22], ["naver / sa", 22], ["google / organic", 15]]}, "Guangzhou": {"0": [["(direct) / (none)", 8], ["(not set)", 1]], "1": [["(direct) / (none)", 89], ["(not set)", 14], ["agencysource.com / referral", 1]], "2": [["(direct) / (none)", 25], ["(not set)", 3], ["agencysource.com / referral", 2], ["google / cpc", 2]], "-1": [["(direct) / (none)", 122], ["(not set)", 18], ["agencysource.com / referral", 3], ["google / cpc", 2]]}, "Gwangju": {"0": [["meta / da", 44], ["google / cpc", 21], ["NAVER / brandsearch", 2], ["naver / organic", 2], ["(data not available)", 1], ["ig / social", 1]], "1": [["naver / sa", 6], ["meta / da", 5], ["google / cpc", 4], ["naver / organic", 3], ["chatgpt / sa", 2], ["google / organic", 2]], "2": [["chatgpt / sa", 16], ["(direct) / (none)", 5], ["naver / sa", 4], ["google / organic", 2], ["META / META", 2], ["jobkorea.co.kr / referral", 2]], "-1": [["meta / da", 49], ["google / cpc", 25], ["chatgpt / sa", 18], ["naver / sa", 10], ["(direct) / (none)", 5], ["naver / organic", 5]]}, "Hong Kong": {"0": [["meta / da", 32], ["(direct) / (none)", 5], ["google / search", 4], ["google / organic", 3], ["chatgpt.com / (not set)", 2], ["jobkorea.co.kr / referral", 1]], "1": [["google / sa", 2], ["(direct) / (none)", 1], ["clutch.co / referral", 1], ["google / organic", 1], ["google / search", 1], ["meta / da", 1]], "2": [["google / cpc", 372], ["youtube.com / referral", 79], ["(direct) / (none)", 45], ["google / organic", 25], ["(data not available)", 11], ["data.admango.com / referral", 2]], "-1": [["google / cpc", 372], ["youtube.com / referral", 79], ["(direct) / (none)", 51], ["meta / da", 33], ["google / organic", 29], ["(data not available)", 11]]}, "Hwaseong-si": {"0": [["meta / da", 29], ["google / cpc", 20], ["naver / sa", 4], ["(direct) / (none)", 3], ["NAVER / brandsearch", 2], ["naver / organic", 2]], "1": [["naver / sa", 12], ["(direct) / (none)", 6], ["google / cpc", 6], ["meta / da", 3], ["chatgpt / sa", 1], ["bing / organic", 1]], "2": [["chatgpt / sa", 22], ["naver / sa", 5], ["META / META", 4], ["jobkorea.co.kr / referral", 3], ["google / organic", 2], ["LINKEDIN / META", 1]], "-1": [["meta / da", 32], ["google / cpc", 26], ["chatgpt / sa", 23], ["naver / sa", 21], ["(direct) / (none)", 10], ["jobkorea.co.kr / referral", 5]]}, "Incheon": {"0": [["meta / da", 110], ["(direct) / (none)", 98], ["google / cpc", 75], ["naver / sa", 10], ["google / organic", 8], ["naver / organic", 6]], "1": [["(direct) / (none)", 178], ["naver / sa", 35], ["google / cpc", 13], ["meta / da", 11], ["NAVER / brandsearch", 9], ["chatgpt / sa", 9]], "2": [["(direct) / (none)", 99], ["chatgpt / sa", 69], ["naver / sa", 29], ["META / META", 9], ["google / organic", 8], ["NAVER / brandsearch", 5]], "-1": [["(direct) / (none)", 375], ["meta / da", 121], ["google / cpc", 89], ["chatgpt / sa", 78], ["naver / sa", 74], ["google / organic", 22]]}, "Jeju-si": {"0": [["meta / da", 18], ["(direct) / (none)", 2], ["naver / sa", 2], ["bing / organic", 1]], "1": [["(direct) / (none)", 31], ["meta / da", 3], ["bing / organic", 2], ["google / organic", 1]], "2": [["chatgpt / sa", 6], ["naver / organic", 2], ["naver / sa", 2], ["google / organic", 1]], "-1": [["(direct) / (none)", 33], ["meta / da", 21], ["chatgpt / sa", 6], ["naver / sa", 4], ["bing / organic", 3], ["google / organic", 2]]}, "Kyoto": {"0": [["meta / da", 80], ["(direct) / (none)", 1], ["google / organic", 1]], "1": [["meta / da", 10], ["(direct) / (none)", 2]], "2": [["(direct) / (none)", 2], ["NAVER / brandsearch", 1], ["google / cpc", 1], ["google / organic", 1], ["naver / sa", 1]], "-1": [["meta / da", 90], ["(direct) / (none)", 5], ["google / organic", 2], ["NAVER / brandsearch", 1], ["google / cpc", 1], ["naver / sa", 1]]}, "Los Angeles": {"0": [["meta / da", 5], ["(direct) / (none)", 3]], "1": [["(direct) / (none)", 6], ["google / cpc", 1]], "2": [["google / cpc", 30], ["(direct) / (none)", 10], ["google / organic", 3], ["chatgpt / sa", 2], ["atlas.taboolanews.com / referral", 2], ["18d5a9deb9f2327b0afc4974080e2b3e.safeframe.googlesyndication.com / referral", 1]], "-1": [["google / cpc", 31], ["(direct) / (none)", 19], ["meta / da", 5], ["google / organic", 3], ["atlas.taboolanews.com / referral", 2], ["chatgpt / sa", 2]]}, "Minato City": {"0": [["(direct) / (none)", 25], ["meta / da", 22], ["google / organic", 9], ["google / cpc", 5], ["the-innovator.jp / referral", 2], ["gemini.google.com / referral", 1]], "1": [["(direct) / (none)", 39], ["google / cpc", 14], ["google / organic", 4], ["meta / da", 3], ["tenshoku.mynavi.jp / referral", 3], ["prtimes.jp / referral", 3]], "2": [["(direct) / (none)", 37], ["google / organic", 28], ["google / cpc", 11], ["kigyojoho.tdb.co.jp / referral", 2], ["clutch.co / referral", 1], ["NAVER / brandsearch", 1]], "-1": [["(direct) / (none)", 101], ["google / organic", 41], ["google / cpc", 30], ["meta / da", 25], ["the-innovator.jp / referral", 4], ["tenshoku.mynavi.jp / referral", 4]]}, "Muju-gun": {"0": [["(direct) / (none)", 29], ["meta / da", 1]], "1": [["(direct) / (none)", 67], ["m.search.naver.com / referral", 1]], "2": [["(direct) / (none)", 36], ["chatgpt / sa", 1]], "-1": [["(direct) / (none)", 132], ["chatgpt / sa", 1], ["m.search.naver.com / referral", 1], ["meta / da", 1]]}, "Nagoya": {"0": [["meta / da", 83], ["google / organic", 4], ["(direct) / (none)", 1], ["wantedly.com / referral", 1]], "1": [["meta / da", 6], ["google / organic", 2], ["(direct) / (none)", 1], ["prtimes.jp / referral", 1]], "2": [["(direct) / (none)", 2], ["prtimes.jp / referral", 1]], "-1": [["meta / da", 89], ["google / organic", 6], ["(direct) / (none)", 4], ["prtimes.jp / referral", 2], ["wantedly.com / referral", 1]]}, "Namyangju-si": {"0": [["google / cpc", 47], ["meta / da", 26], ["(direct) / (none)", 6], ["naver / sa", 2], ["(not set)", 1], ["NAVER / PL", 1]], "1": [["naver / sa", 7], ["google / cpc", 4], ["NAVER / brandsearch", 3], ["chatgpt / sa", 2], ["(direct) / (none)", 2], ["NAVER / PL", 1]], "2": [["chatgpt / sa", 8], ["naver / sa", 8], ["NAVER / brandsearch", 2], ["(direct) / (none)", 2], ["naver / organic", 2], ["META / META", 1]], "-1": [["google / cpc", 51], ["meta / da", 26], ["naver / sa", 17], ["(direct) / (none)", 10], ["chatgpt / sa", 10], ["NAVER / brandsearch", 5]]}, "New York": {"0": [["(direct) / (none)", 7], ["meta / da", 4]], "1": [["(direct) / (none)", 17], ["google / sa", 3], ["google / cpc", 2], ["google / organic", 2]], "2": [["google / cpc", 48], ["LINKEDIN / linkedin", 14], ["(data not available)", 14], ["(direct) / (none)", 9], ["google / pmax", 7], ["google / sa", 2]], "-1": [["google / cpc", 50], ["(direct) / (none)", 33], ["(data not available)", 14], ["LINKEDIN / linkedin", 14], ["google / pmax", 7], ["google / sa", 5]]}, "Osaka": {"0": [["meta / da", 182], ["(direct) / (none)", 15], ["google / organic", 7], ["ads.naver.com / referral", 1], ["google / cpc", 1], ["creatip.co.kr / referral", 1]], "1": [["(direct) / (none)", 22], ["meta / da", 17], ["google / cpc", 4], ["yahoo / organic", 3], ["google / organic", 2], ["the-innovator.jp / referral", 2]], "2": [["(direct) / (none)", 15], ["google / organic", 4], ["google / cpc", 4], ["(data not available)", 1], ["bing / organic", 1], ["NAVER / brandsearch", 1]], "-1": [["meta / da", 199], ["(direct) / (none)", 52], ["google / organic", 13], ["google / cpc", 9], ["yahoo / organic", 3], ["prtimes.jp / referral", 2]]}, "Paju-si": {"0": [["meta / da", 17], ["google / cpc", 7], ["(direct) / (none)", 4], ["jobkorea.co.kr / referral", 4], ["google / organic", 4], ["(not set)", 1]], "1": [["chatgpt / sa", 6], ["naver / sa", 6], ["google / cpc", 3], ["NAVER / brandsearch", 1], ["google / organic", 1], ["jobkorea.co.kr / referral", 1]], "2": [["chatgpt / sa", 19], ["naver / sa", 6], ["(direct) / (none)", 4], ["google / organic", 4], ["LINKEDIN / linkedin", 1], ["LINKEDIN / META", 1]], "-1": [["chatgpt / sa", 25], ["meta / da", 17], ["naver / sa", 12], ["google / cpc", 11], ["google / organic", 9], ["(direct) / (none)", 8]]}, "Pohang-si": {"0": [["meta / da", 15], ["google / cpc", 6], ["(direct) / (none)", 3], ["google / organic", 2], ["jobkorea.co.kr / referral", 2], ["NAVER / brandsearch", 1]], "1": [["meta / da", 5], ["google / organic", 4], ["(direct) / (none)", 1], ["chatgpt / sa", 1], ["jobkorea.co.kr / referral", 1], ["m.search.naver.com / referral", 1]], "2": [["chatgpt / sa", 14], ["(direct) / (none)", 6], ["jobkorea.co.kr / referral", 4], ["naver / sa", 4], ["(not set)", 2], ["google / organic", 2]], "-1": [["meta / da", 20], ["chatgpt / sa", 15], ["(direct) / (none)", 10], ["google / organic", 8], ["jobkorea.co.kr / referral", 7], ["google / cpc", 7]]}, "Seongnam-si": {"0": [["meta / da", 29], ["google / cpc", 10], ["(direct) / (none)", 6], ["google / organic", 4], ["kowork.kr / referral", 3], ["naver / sa", 3]], "1": [["naver / sa", 12], ["(direct) / (none)", 7], ["google / cpc", 3], ["google / organic", 3], ["naver / organic", 2], ["NAVER / brandsearch", 1]], "2": [["chatgpt / sa", 25], ["google / organic", 14], ["(direct) / (none)", 11], ["naver / sa", 10], ["jobkorea.co.kr / referral", 6], ["NAVER / brandsearch", 6]], "-1": [["meta / da", 30], ["chatgpt / sa", 26], ["naver / sa", 25], ["(direct) / (none)", 24], ["google / organic", 21], ["google / cpc", 15]]}, "Seoul": {"0": [["meta / da", 582], ["google / cpc", 383], ["google / organic", 190], ["(direct) / (none)", 188], ["naver / sa", 142], ["youth.seoul.go.kr / referral", 141]], "1": [["naver / sa", 306], ["google / organic", 223], ["(direct) / (none)", 191], ["NAVER / brandsearch", 135], ["google / cpc", 101], ["naver / organic", 77]], "2": [["chatgpt / sa", 596], ["(direct) / (none)", 297], ["naver / sa", 280], ["google / organic", 258], ["NAVER / brandsearch", 134], ["jobkorea.co.kr / referral", 76]], "-1": [["naver / sa", 728], ["(direct) / (none)", 676], ["google / organic", 671], ["meta / da", 657], ["chatgpt / sa", 628], ["google / cpc", 515]]}, "Setagaya City": {"0": [["meta / da", 46], ["(direct) / (none)", 8], ["google / cpc", 4], ["google / organic", 2], ["tenshoku.mynavi.jp / referral", 1]], "1": [["meta / da", 10], ["(direct) / (none)", 5], ["the-innovator.jp / referral", 2], ["google / cpc", 1]], "2": [["(direct) / (none)", 31], ["google / cpc", 3], ["ig / social", 2], ["google / organic", 1], ["media-radar.jp / referral", 1], ["the-innovator.jp / referral", 1]], "-1": [["meta / da", 56], ["(direct) / (none)", 44], ["google / cpc", 8], ["google / organic", 3], ["the-innovator.jp / referral", 3], ["ig / social", 2]]}, "Shanghai": {"0": [["(direct) / (none)", 12], ["(not set)", 1], ["google / cpc", 1]], "1": [["(direct) / (none)", 31], ["(not set)", 3], ["agencysource.com / referral", 1]], "2": [["(direct) / (none)", 7], ["(not set)", 1], ["google / cpc", 1], ["naver / sa", 1]], "-1": [["(direct) / (none)", 50], ["(not set)", 5], ["google / cpc", 2], ["agencysource.com / referral", 1], ["naver / sa", 1]]}, "Shenzhen": {"0": [["(direct) / (none)", 20], ["(not set)", 2]], "1": [["(direct) / (none)", 174], ["(not set)", 27], ["agencysource.com / referral", 1], ["clutch.co / referral", 1]], "2": [["(direct) / (none)", 23], ["google / cpc", 1]], "-1": [["(direct) / (none)", 217], ["(not set)", 29], ["agencysource.com / referral", 1], ["clutch.co / referral", 1], ["google / cpc", 1]]}, "Shinjuku City": {"0": [["meta / da", 29], ["(direct) / (none)", 7], ["google / cpc", 6], ["creatip.co.kr / referral", 1], ["chatgpt.com / referral", 1], ["google / organic", 1]], "1": [["(direct) / (none)", 9], ["google / cpc", 8], ["google / organic", 8], ["meta / da", 2], ["the-innovator.jp / referral", 2], ["gemini.google.com / ai-assistant", 1]], "2": [["(direct) / (none)", 15], ["google / organic", 8], ["google / cpc", 7], ["the-innovator.jp / referral", 2], ["chatgpt.com / ai-assistant", 1], ["NAVER / brandsearch", 1]], "-1": [["(direct) / (none)", 31], ["meta / da", 31], ["google / cpc", 21], ["google / organic", 17], ["the-innovator.jp / referral", 4], ["NAVER / brandsearch", 2]]}, "Singapore": {"0": [["(direct) / (none)", 847], ["google / search", 6], ["meta / da", 4], ["agencysource.com / referral", 2], ["google / organic", 2], ["(not set)", 1]], "1": [["(direct) / (none)", 12], ["google / organic", 2], ["meta / da", 2], ["chatgpt.com / ai-assistant", 1], ["naver / organic", 1], ["naver / sa", 1]], "2": [["google / cpc", 715], ["(direct) / (none)", 85], ["youtube.com / referral", 58], ["google / organic", 36], ["(data not available)", 21], ["contents.lsmagazineimg.com / referral", 3]], "-1": [["(direct) / (none)", 944], ["google / cpc", 715], ["youtube.com / referral", 58], ["google / organic", 40], ["(data not available)", 21], ["google / search", 6]]}, "Suwon-si": {"0": [["meta / da", 38], ["google / cpc", 22], ["(direct) / (none)", 7], ["naver / organic", 3], ["naver / sa", 2], ["google / organic", 2]], "1": [["naver / sa", 19], ["meta / da", 13], ["naver / organic", 6], ["google / cpc", 6], ["(direct) / (none)", 5], ["NAVER / brandsearch", 4]], "2": [["chatgpt / sa", 37], ["naver / sa", 9], ["(direct) / (none)", 7], ["google / organic", 4], ["jobkorea.co.kr / referral", 4], ["META / META", 3]], "-1": [["meta / da", 51], ["chatgpt / sa", 39], ["google / cpc", 30], ["naver / sa", 30], ["(direct) / (none)", 19], ["naver / organic", 9]]}, "Suzhou": {"0": [], "1": [["(direct) / (none)", 106], ["(not set)", 16], ["clutch.co / referral", 2]], "2": [["(direct) / (none)", 38], ["(not set)", 3]], "-1": [["(direct) / (none)", 144], ["(not set)", 19], ["clutch.co / referral", 2]]}, "Uijeongbu-si": {"0": [["google / cpc", 35], ["meta / da", 21], ["google / organic", 2], ["chatgpt.com / referral", 1], ["naver / organic", 1], ["naver / sa", 1]], "1": [["naver / sa", 4], ["google / cpc", 3], ["meta / da", 2], ["google / organic", 1]], "2": [["chatgpt / sa", 8], ["ad.search.naver.com / referral", 2], ["(direct) / (none)", 1], ["META / META", 1], ["LINKEDIN / META", 1], ["jobkorea.co.kr / referral", 1]], "-1": [["google / cpc", 38], ["meta / da", 23], ["chatgpt / sa", 8], ["naver / sa", 6], ["google / organic", 3], ["ad.search.naver.com / referral", 2]]}, "Ulsan": {"0": [["meta / da", 33], ["google / cpc", 21], ["(direct) / (none)", 2], ["jobkorea.co.kr / referral", 2], ["NAVER / brandsearch", 1], ["google / organic", 1]], "1": [["google / cpc", 5], ["meta / da", 4], ["google / organic", 2], ["ig / social", 2], ["(direct) / (none)", 1], ["chatgpt / sa", 1]], "2": [["chatgpt / sa", 14], ["naver / sa", 9], ["META / META", 4], ["(direct) / (none)", 2], ["(not set)", 1], ["LINKEDIN / META", 1]], "-1": [["meta / da", 37], ["google / cpc", 26], ["chatgpt / sa", 15], ["naver / sa", 11], ["(direct) / (none)", 5], ["META / META", 4]]}, "Yokohama": {"0": [["meta / da", 116], ["(direct) / (none)", 4], ["google / organic", 2], ["google / cpc", 1], ["NAVER / brandsearch", 1], ["prtimes.jp / referral", 1]], "1": [["meta / da", 24], ["(direct) / (none)", 5], ["google / cpc", 3], ["(not set)", 2], ["ig / social", 2], ["bing / organic", 1]], "2": [["(direct) / (none)", 7], ["linkedin.com / referral", 2], ["chatgpt.com / ai-assistant", 1], ["google / organic", 1], ["jobkorea.co.kr / referral", 1], ["the-innovator.jp / referral", 1]], "-1": [["meta / da", 140], ["(direct) / (none)", 16], ["google / organic", 4], ["google / cpc", 4], ["(not set)", 2], ["chatgpt.com / ai-assistant", 2]]}, "Yongin-si": {"0": [["meta / da", 31], ["(direct) / (none)", 9], ["google / cpc", 6], ["jobkorea.co.kr / referral", 4], ["naver / sa", 4], ["m.search.naver.com / referral", 1]], "1": [["naver / sa", 11], ["meta / da", 8], ["(direct) / (none)", 7], ["jobkorea.co.kr / referral", 7], ["google / organic", 6], ["NAVER / brandsearch", 2]], "2": [["chatgpt / sa", 28], ["(direct) / (none)", 7], ["google / organic", 5], ["naver / sa", 4], ["LINKEDIN / linkedin", 3], ["META / META", 1]], "-1": [["meta / da", 39], ["chatgpt / sa", 30], ["(direct) / (none)", 23], ["naver / sa", 19], ["google / organic", 11], ["jobkorea.co.kr / referral", 11]]}, "Zhuhai": {"0": [["(direct) / (none)", 94], ["(not set)", 10]], "1": [["(direct) / (none)", 168], ["(not set)", 22]], "2": [["(direct) / (none)", 7]], "-1": [["(direct) / (none)", 269], ["(not set)", 32]]}}};
+const C={"media": [{"name": "구글 PMAX", "cost": 957165, "click": 3396, "session": 1801, "cta": 101, "form": 0, "impr": 132724}, {"name": "구글 키워드", "cost": 3188823, "click": 568, "session": 256, "cta": 5, "form": 0, "impr": 18414}, {"name": "네이버 브랜드검색", "cost": 1400000, "click": 203, "session": 242, "cta": 12, "form": 1, "impr": 541}, {"name": "네이버 파워링크", "cost": 6275745, "click": 623, "session": 665, "cta": 14, "form": 4, "impr": 163512}, {"name": "GPT DA", "cost": 581708, "click": 1816, "session": 1696, "cta": 44, "form": 2, "impr": 49740}, {"name": "링크드인 DA (라인)", "cost": 546236, "click": 103, "session": 125, "cta": 1, "form": 0, "impr": 16980}, {"name": "메타 DA (라인)", "cost": 157296, "click": 570, "session": 217, "cta": 1, "form": 0, "impr": 50118}, {"name": "메타 DA (AEO)", "cost": 480570, "click": 1713, "session": 20, "cta": 0, "form": 0, "impr": 235731}, {"name": "링크드인 DA (AEO)", "cost": 546985, "click": 149, "session": 79, "cta": 0, "form": 0, "impr": 19394}], "adgroups": [{"name": "마케팅_2", "cost": 1856617, "click": 127, "ses": 150, "cta": 2, "form": 1}, {"name": "일본_2", "cost": 390894, "click": 38, "ses": 50, "cta": 0, "form": 1}, {"name": "뷰티_2", "cost": 382701, "click": 45, "ses": 38, "cta": 1, "form": 0}, {"name": "글로벌_2", "cost": 301932, "click": 23, "ses": 24, "cta": 1, "form": 0}, {"name": "구글_2", "cost": 296338, "click": 35, "ses": 34, "cta": 1, "form": 0}, {"name": "온라인마케팅_2", "cost": 289184, "click": 21, "ses": 21, "cta": 0, "form": 0}, {"name": "디지털마케팅_2", "cost": 196118, "click": 13, "ses": 17, "cta": 1, "form": 1}, {"name": "인플루언서마케팅_2", "cost": 82891, "click": 22, "ses": 30, "cta": 1, "form": 1}, {"name": "인스타그램_2", "cost": 79786, "click": 30, "ses": 29, "cta": 0, "form": 0}, {"name": "건설_2", "cost": 64708, "click": 4, "ses": 5, "cta": 0, "form": 0}, {"name": "유튜브_2", "cost": 63329, "click": 17, "ses": 17, "cta": 2, "form": 0}, {"name": "sns마케팅_2", "cost": 61245, "click": 12, "ses": 8, "cta": 0, "form": 0}, {"name": "베트남", "cost": 30762, "click": 4, "ses": 4, "cta": 0, "form": 0}, {"name": "브랜드마케팅_2", "cost": 29141, "click": 7, "ses": 14, "cta": 1, "form": 0}, {"name": "중국_2", "cost": 26712, "click": 9, "ses": 15, "cta": 1, "form": 0}, {"name": "대만", "cost": 24512, "click": 3, "ses": 3, "cta": 1, "form": 0}, {"name": "IMC_2", "cost": 20540, "click": 6, "ses": 5, "cta": 0, "form": 0}, {"name": "미국_2", "cost": 16633, "click": 3, "ses": 10, "cta": 1, "form": 0}, {"name": "패션_2", "cost": 9755, "click": 5, "ses": 4, "cta": 0, "form": 0}, {"name": "스타트업_2", "cost": 5818, "click": 4, "ses": 3, "cta": 0, "form": 0}, {"name": "제약_2", "cost": 5557, "click": 2, "ses": 1, "cta": 0, "form": 0}, {"name": "페이스북_2", "cost": 4039, "click": 1, "ses": 2, "cta": 0, "form": 0}, {"name": "동남아시아", "cost": 2883, "click": 3, "ses": 4, "cta": 0, "form": 0}, {"name": "이커머스_2", "cost": 1998, "click": 4, "ses": 2, "cta": 0, "form": 0}, {"name": "금융_2", "cost": 1735, "click": 1, "ses": 1, "cta": 0, "form": 0}, {"name": "동영상제작_2", "cost": 1295, "click": 3, "ses": 1, "cta": 0, "form": 0}, {"name": "야후", "cost": 575, "click": 2, "ses": 2, "cta": 0, "form": 0}, {"name": "모바일마케팅_2", "cost": 540, "click": 2, "ses": 2, "cta": 0, "form": 0}, {"name": "캠페인_2", "cost": 90, "click": 1, "ses": 1, "cta": 0, "form": 0}, {"name": "네이버", "cost": 0, "click": 0, "ses": 1, "cta": 0, "form": 0}, {"name": "뉴미디어마케팅_2", "cost": 0, "click": 0, "ses": 1, "cta": 0, "form": 0}, {"name": "라인", "cost": 0, "click": 0, "ses": 1, "cta": 0, "form": 0}, {"name": "(매칭 불가)", "cost": 0, "click": 0, "ses": 165, "cta": 1, "form": 0}], "sources": [{"name": "google / organic", "form": 7, "paid": false}, {"name": "(not set)", "form": 5, "paid": false}, {"name": "naver / sa", "form": 4, "paid": true}, {"name": "naver / organic", "form": 3, "paid": false}, {"name": "tagassistant.google.com / referral", "form": 3, "paid": false}, {"name": "chatgpt / sa", "form": 2, "paid": true}, {"name": "bing / organic", "form": 1, "paid": false}, {"name": "NAVER / brandsearch", "form": 1, "paid": true}, {"name": "creatip.co.kr / referral", "form": 1, "paid": false}, {"name": "clutch.co / referral", "form": 1, "paid": false}, {"name": "chatgpt.com / ai-assistant", "form": 1, "paid": false}, {"name": "m.search.naver.com / referral", "form": 1, "paid": false}], "totals": {"form_all": 30, "form_paid": 7, "cta_paid": 178}};
+const won=v=>'₩'+Math.round(v).toLocaleString();
+function summary(){
+  const mo=M.months;
+  const w=D.weekly, T=0, g=(k,i)=>w[k][i][T];
+  const cost4=g('cost',3), cost3=g('cost',2), clk4=g('click',3), clk3=g('click',2);
+  const cpc4=cost4/clk4, cpc3=cost3/clk3;
+  const pc=(a,b)=>((a/b-1)*100), abs=v=>Math.abs(v).toFixed(1)+'%';
+  const totCost=w.cost.reduce((a,r)=>a+r[T],0), totClk=w.click.reduce((a,r)=>a+r[T],0);
+  const MED=C.media, np=MED.find(m=>m.name==='네이버 파워링크'), pmax=MED.find(m=>m.name==='구글 PMAX');
+  const conv2=C.adgroups.filter(a=>a.form>0).map(a=>({...a,cpa:a.cost/a.form}));
+  const best=conv2.slice().sort((a,b)=>a.cpa-b.cpa)[0];
+  const worst=conv2.slice().sort((a,b)=>b.cpa-a.cpa)[0];
+  const zero=C.adgroups.filter(a=>a.form===0&&a.cost>200000);
+  const zeroSum=zero.reduce((a,b)=>a+b.cost,0);
+  const pts=[
+   [0,`4주 누적 <b>${won(totCost)}</b>를 집행해 클릭 <b>${totClk.toLocaleString()}</b>회를 확보했습니다.
+       4주차에는 지출을 ${abs(pc(cost4,cost3))} 줄이면서 클릭은 ${abs(pc(clk4,clk3))} 늘려,
+       CPC를 <b>${won(cpc3)} → ${won(cpc4)}</b>로 ${abs(pc(cpc4,cpc3))} 개선했습니다.
+       같은 예산으로 더 많은 방문을 만들어내는 구조가 자리 잡았습니다.`],
+   [0,`<b>3개월 흐름으로 보면 6월 저점을 지나 회복했습니다.</b> GA 세션 일평균이
+       ${Math.round(mo[0].session/mo[0].days)} → ${Math.round(mo[1].session/mo[1].days)} → <b>${Math.round(mo[2].session/mo[2].days)}</b>회로 돌아섰고,
+       유료 매체 세션도 ${mo[1].p_session.toLocaleString()} → <b>${mo[2].p_session.toLocaleString()}</b>으로 5월 수준(${mo[0].p_session.toLocaleString()})을 회복했습니다.
+       7월부터는 CTA 클릭까지 측정이 붙어 관심 단계도 숫자로 확인할 수 있게 됐습니다.`],
+   [0,`7월(7/1~7/28) 문의 접수는 <b>${C.totals.form_all}건</b>이고, 그중 광고 유입으로 직접 확인된 건이 <b>${C.totals.form_paid}건</b>입니다.
+       나머지는 자연 검색·직접 유입으로, 광고로 쌓아온 인지가 시간차를 두고 돌아온 몫도 함께 담겨 있습니다.`],
+   [0,`<b>매체별 역할 분담이 뚜렷하게 자리 잡았습니다.</b> 구글 PMAX가 CTA 클릭 ${pmax.cta}건으로
+       유료 전체 관심의 ${(pmax.cta/C.totals.cta_paid*100).toFixed(0)}%를 만들어 <b>전환 직전까지 끌어오고</b>,
+       네이버 파워링크가 그 수요를 <b>접수 ${np.form}건</b>으로 마무리했습니다. 상단·하단이 맞물려 돌아가는 그림입니다.`],
+   [0,`효율이 확인된 지점도 나왔습니다. 네이버 <b>${best.name}</b>은 접수 건당 <b>${won(best.cpa)}</b>으로
+       가장 좋은 성과를 냈고, 라인 대행사·AEO 사이트 광고도 7월 중순 출발해 노출을 빠르게 쌓고 있습니다.
+       다음 주에는 성과가 확인된 영역의 비중을 키워 가겠습니다.`],
+  ];
+  document.getElementById('sum').innerHTML=pts.map(([wf,t],i)=>
+    `<li><span class="no${wf?' w':''}">${i+1}</span><span>${t}</span></li>`).join('');
+}
+function drawRegions(){
+  const cv3=c=>getComputedStyle(document.documentElement).getPropertyValue(c).trim();
+  const k=+document.getElementById('gm').value;
+  const val=r=>k<0?r.t:r.v[k];
+  const rows=M.regionsAll.slice().sort((a,b)=>val(b)-val(a)).slice(0,20);
+  const mx=Math.max(...rows.map(val),1);
+  const denom=k<0?M.monthTotals.reduce((a,b)=>a+b,0):M.monthTotals[k];
+  const head=k<0?['5월','6월','7월','3개월 합계']:[M.months[k].label];
+  const top1=r=>{const L=(M.regionSrc[r.name]||{})[String(k)]||[]; return L.length?L[0]:null;};
+  document.getElementById('tg').innerHTML=
+   `<thead><tr><th>지역</th>${head.map(h=>`<th>${h}</th>`).join('')}<th>비중</th><th>주요 유입원</th></tr></thead><tbody>`+
+   rows.map((r,i)=>{
+     const cells = k<0
+       ? r.v.map(x=>`<td>${x.toLocaleString()}</td>`).join('')+
+         `<td><div class="barwrap"><div class="bar" style="width:${Math.max(r.t/mx*55,1)}px;background:${cv3('--s1')}"></div><span>${r.t.toLocaleString()}</span></div></td>`
+       : `<td><div class="barwrap"><div class="bar" style="width:${Math.max(r.v[k]/mx*70,1)}px;background:${cv3('--s1')}"></div><span>${r.v[k].toLocaleString()}</span></div></td>`;
+     const t1=top1(r);
+     const share=t1&&val(r)?` <span style="color:var(--ink3)">${Math.round(t1[1]/val(r)*100)}%</span>`:'';
+     return `<tr class="exp" data-i="${i}"><td>${r.name}</td>${cells}
+       <td>${(val(r)/denom*100).toFixed(1)}%</td>
+       <td class="src">${t1?t1[0]+share:'-'}</td></tr>`}).join('')+
+   '</tbody>';
+
+  document.querySelectorAll('#tg tr.exp').forEach(tr=>{
+    tr.onclick=()=>{
+      const nx=tr.nextElementSibling;
+      if(nx&&nx.classList.contains('drill')){nx.remove();tr.classList.remove('open');return;}
+      document.querySelectorAll('#tg tr.drill').forEach(e=>e.remove());
+      document.querySelectorAll('#tg tr.exp').forEach(e=>e.classList.remove('open'));
+      const r=rows[+tr.dataset.i];
+      const list=(M.regionSrc[r.name]||{})[String(k)]||[];
+      const total=val(r)||1, mxs=Math.max(...list.map(x=>x[1]),1);
+      const cols=tr.children.length;
+      const body=list.length
+        ? `<div class="cap">${r.name} · ${k<0?'3개월 전체':M.months[k].label} 유입 경로 (활성 사용자 ${total.toLocaleString()}명)</div>
+           <div class="dl">${list.map(([nm,v])=>
+             `<div class="row"><span class="nm">${nm}</span>
+              <span><span class="bb" style="display:block;width:${Math.max(v/mxs*96,2)}px;background:${cv3('--s1')}"></span></span>
+              <span class="vv">${v.toLocaleString()}<span style="color:var(--ink3);font-weight:400"> · ${Math.round(v/total*100)}%</span></span></div>`).join('')}</div>`
+        : '<div class="cap">해당 기간 유입 기록이 없습니다.</div>';
+      const d=document.createElement('tr');
+      d.className='drill';
+      d.innerHTML=`<td colspan="${cols}">${body}</td>`;
+      tr.after(d); tr.classList.add('open');
+    };
+  });
+}
+function monthly(){
+  const cv2=c=>getComputedStyle(document.documentElement).getPropertyValue(c).trim();
+  const D=M.device;
+  document.getElementById('td').innerHTML=
+   '<thead><tr><th>월</th><th>모바일</th><th>데스크톱</th><th>태블릿</th><th>합계</th><th>모바일 비중</th></tr></thead><tbody>'+
+   D.map(d=>`<tr><td><b>${d.label}</b></td><td>${d.mobile.toLocaleString()}</td><td>${d.desktop.toLocaleString()}</td>
+     <td>${d.tablet.toLocaleString()}</td><td>${d.total.toLocaleString()}</td>
+     <td>${(d.mobile/(d.mobile+d.desktop+d.tablet)*100).toFixed(0)}%</td></tr>`).join('')+'</tbody>';
+
+  const sel=document.getElementById('gm');
+  if(!sel.options.length){
+    sel.innerHTML='<option value="-1">3개월 전체</option>'+
+      M.months.map((m,i)=>`<option value="${i}">${m.label}</option>`).join('');
+    sel.onchange=drawRegions;
+  }
+  drawRegions();
+
+  document.getElementById('cau').innerHTML=
+   `<b>이 표를 볼 때 참고할 점</b>
+    <ul>
+     <li><b>7월은 28일치입니다.</b> 5월 31일·6월 30일과 기간이 달라 월 총계를 그대로 비교하기 어렵습니다.</li>
+     <li><b>CTA 클릭은 7월부터 집계됩니다.</b> 7/20 GTM 태그를 넣은 뒤 수집이 시작돼 5·6월은 0이 아니라 '미수집'입니다.</li>
+     <li>GA 데이터는 <b>7/28까지</b>로 맞췄습니다. 원본에 있던 7/29분은 제외했습니다.</li>
+     <li>지역·기기 합계는 GA 원본 총계값입니다. 한 사람이 여러 기기로 방문하면 중복이 제거돼 단순 합과 다를 수 있습니다.</li>
+    </ul>`;
+}
+function conv(){
+  const cv=c=>getComputedStyle(document.documentElement).getPropertyValue(c).trim();
+  const M=C.media.filter(m=>m.cta+m.form>0).sort((a,b)=>b.cta-a.cta);
+  const mx=Math.max(...M.map(m=>m.cta));
+  document.getElementById('t1').innerHTML=
+   '<thead><tr><th>매체</th><th>CTA 클릭</th><th>폼 제출</th><th>폼 전환율</th></tr></thead><tbody>'+
+   M.map(m=>{const rate=m.cta?m.form/m.cta:0;
+     return `<tr class="${m.form?'hi':'dim'}"><td>${m.name}</td>
+      <td><div class="barwrap"><div class="bar" style="width:${Math.max(m.cta/mx*72,1)}px;background:${cv('--s2')}"></div><span>${m.cta}</span></div></td>
+      <td><b>${m.form}</b></td><td>${m.cta?(rate*100).toFixed(1)+'%':'-'}</td></tr>`}).join('')+
+   '</tbody>';
+
+  const S=C.sources, ms=Math.max(...S.map(s=>s.form));
+  document.getElementById('t2').innerHTML=
+   '<thead><tr><th>소스/매체</th><th>폼 제출</th></tr></thead><tbody>'+
+   S.map(s=>`<tr class="${s.paid?'hi':''}"><td>${s.name}${s.paid?'<span class="tag paid">유료</span>':''}</td>
+     <td><div class="barwrap"><div class="bar" style="width:${Math.max(s.form/ms*80,1)}px;background:${s.paid?cv('--s3'):cv('--s1')};opacity:${s.paid?1:.45}"></div><span>${s.form}</span></div></td></tr>`).join('')+
+   '</tbody>';
+
+  const pmax=C.media.find(m=>m.name==='구글 PMAX'), np=C.media.find(m=>m.name==='네이버 파워링크');
+  document.getElementById('c1').innerHTML=
+   `<b>두 지표는 퍼널의 서로 다른 구간을 봅니다.</b> CTA 클릭은 모아온 관심의 크기, 폼 제출은 마무리된 문의입니다.
+    구글 PMAX가 CTA ${pmax.cta}건으로 관심을 가장 크게 모아 <b>전환 직전까지의 역할</b>을 해주고 있고,
+    네이버 파워링크가 검색 의도가 뚜렷한 수요를 받아 <b>접수 ${np.form}건</b>으로 마무리했습니다.
+    두 매체가 각자 맡은 구간에서 제 역할을 하고 있는 구조입니다.`;
+
+  const cvv=c=>getComputedStyle(document.documentElement).getPropertyValue(c).trim();
+  const ROLES=[
+   {stage:'유입 확대', color:'--s1', names:['구글 PMAX','구글 키워드'], title:'구글 (PMAX·키워드)',
+    desc:'해외 타겟 신규 방문을 가장 많이 만들어 옵니다. 관심을 모아 전환 직전까지 끌어오는 구간을 책임집니다.'},
+   {stage:'유입 확대', color:'--s1', names:['GPT DA'], title:'GPT DA',
+    desc:'AI 검색 이용자를 데려오는 신규 채널입니다. 세션 볼륨이 크고 접수까지 이어진 사례도 나왔습니다.'},
+   {stage:'수요 회수', color:'--s3', names:['네이버 파워링크','네이버 브랜드검색'], title:'네이버 (파워링크·브랜드검색)',
+    desc:'이미 필요를 느끼고 검색한 수요를 받아 실제 문의로 마무리합니다. 접수가 가장 많이 나오는 구간입니다.'},
+   {stage:'인지 확보', color:'--s4', names:['링크드인 DA (라인)','메타 DA (라인)'], title:'라인 대행사 광고',
+    desc:'7/15·7/23 출발한 B2B 인지 캠페인입니다. 짧은 기간에 노출을 빠르게 쌓으며 신규 접점을 넓히고 있습니다.'},
+   {stage:'별도 자산', color:'--s2', names:['메타 DA (AEO)','링크드인 DA (AEO)'], title:'AEO 사이트 광고',
+    desc:'AEO 진단 사이트로 신규 서비스 인지를 넓히고 있습니다. 별도 도메인이라 전환은 회사 사이트 GA와 분리해 집계됩니다.'},
+  ];
+  document.getElementById('rl').innerHTML=ROLES.map(R=>{
+    const ms=C.media.filter(m=>R.names.includes(m.name));
+    const sum=k=>ms.reduce((a,m)=>a+m[k],0);
+    return `<div class="role">
+      <span class="stage" style="background:${cvv(R.color)}">${R.stage}</span>
+      <h3>${R.title}</h3><p>${R.desc}</p>
+      <div class="fig">노출 <b>${sum('impr').toLocaleString()}</b> · 클릭 <b>${sum('click').toLocaleString()}</b>
+       · CTA <b>${sum('cta')}</b> · 접수 <b>${sum('form')}</b></div></div>`}).join('');
+
+  const A=C.adgroups.filter(a=>a.cost>0)
+    .sort((a,b)=>(b.form-a.form)||(b.cost-a.cost)).slice(0,12), ax=Math.max(...A.map(a=>a.cost));
+  document.getElementById('t3').innerHTML=
+   '<thead><tr><th>광고그룹</th><th>비용</th><th>클릭</th><th>폼 제출</th><th>폼 제출 CPA</th></tr></thead><tbody>'+
+   A.map(a=>`<tr class="${a.form?'hi':''}"><td>${a.name}</td>
+     <td><div class="barwrap"><div class="bar" style="width:${Math.max(a.cost/ax*110,1)}px;background:${cv('--s1')}"></div><span>${won(a.cost)}</span></div></td>
+     <td>${a.click}</td><td><b>${a.form||'-'}</b></td>
+     <td>${a.form?won(a.cost/a.form):'-'}</td></tr>`).join('')+'</tbody>';
+
+  const conv2=C.adgroups.filter(a=>a.form>0).map(a=>({...a,cpa:a.cost/a.form}));
+  const best=conv2.slice().sort((a,b)=>a.cpa-b.cpa)[0];
+  const worst=conv2.slice().sort((a,b)=>b.cpa-a.cpa)[0];
+  const zero=C.adgroups.filter(a=>a.form===0&&a.cost>200000).sort((a,b)=>b.cost-a.cost);
+  const hits=conv2.slice().sort((a,b)=>a.cpa-b.cpa);
+  document.getElementById('c2').innerHTML=
+   `접수로 이어진 광고그룹은 ${hits.length}개입니다. <b>${hits.map(h=>h.name+' '+won(h.cpa)).join(' · ')}</b> 순으로
+    효율이 좋았고, 특히 <b>${best.name}</b>은 적은 예산으로 접수를 만들어낸 만큼 다음 주 비중을 키워볼 만합니다.
+    <b>${worst.name}</b>은 검색량이 가장 큰 대표 키워드 그룹이라, 접수와 함께 브랜드 노출·유입 확대 역할을 겸하고 있습니다.`;
+}
+monthly();
+conv();
+draw();
+summary();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
+</script></body></html>
