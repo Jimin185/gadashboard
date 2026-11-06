@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<title>예산 세팅 가드</title>
+<style>
+:root{color-scheme:light;--surface:#fcfcfb;--card:#fff;--line:#e6e5e1;--ink:#0b0b0b;--ink2:#52514e;--ink3:#8a8880;
+ --acc:#2a78d6;--ok:#1f8a55;--warn:#c98500;--err:#c0392b;--errbg:#fdeeec;--okbg:#ecf7f1;--warnbg:#fdf6e7}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--surface:#1a1a19;--card:#232322;--line:#3a3a37;--ink:#fff;
+ --ink2:#c3c2b7;--ink3:#8d8b82;--acc:#3987e5;--ok:#4fbe86;--warn:#e0a93e;--err:#e66767;--errbg:#3a2422;--okbg:#20302a;--warnbg:#36301f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:20px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.2px}
+h2{font-size:14px;margin:0 0 4px;font-weight:700}
+.sub{font-size:12px;color:var(--ink3);margin:2px 0 0}
+p.d{font-size:12.5px;color:var(--ink2);margin:0 0 12px;line-height:1.6}
+textarea{font:12.5px/1.6 ui-monospace,Consolas,monospace;width:100%;min-height:110px;padding:10px 12px;border:1px solid var(--line);
+ border-radius:9px;background:var(--surface);color:var(--ink);resize:vertical;outline:none;white-space:pre}
+textarea:focus,input:focus{border-color:var(--acc)}
+input[type=text]{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);outline:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;font-size:13px;font-weight:600;padding:8px 16px;border:0;border-radius:9px;background:var(--ink);color:var(--card);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink2);border:1px solid var(--line)}
+.banner{border-radius:11px;padding:13px 16px;font-size:14px;font-weight:700;display:none;align-items:center;gap:10px}
+.banner.err{display:flex;background:var(--errbg);color:var(--err);border:1px solid var(--err)}
+.banner.ok{display:flex;background:var(--okbg);color:var(--ok);border:1px solid var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{color:var(--ink2);font-weight:600;font-size:11.5px}
+tr.bad td{background:var(--errbg)}
+tr.warn td{background:var(--warnbg)}
+.st{font-weight:700}
+.st.err{color:var(--err)}.st.warn{color:var(--warn)}.st.ok{color:var(--ok)}.st.na{color:var(--ink3);font-weight:400}
+.big{font-size:22px;font-weight:700;letter-spacing:-.5px;min-height:33px;margin-top:8px}
+.big.err{color:var(--err)}.big.ok{color:var(--ok)}
+.hint{font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.7}
+.thr{width:110px;text-align:right}
+.saved{font-size:11.5px;color:var(--ok);margin-left:4px;opacity:0;transition:opacity .3s}
+.cnt{font-size:11.5px;color:var(--ink3)}
+@media(max-width:600px){body{padding:10px}.card{padding:15px 14px}}
+</style></head><body><div class="wrap">
+
+<div class="card">
+ <h1>🛡️ 예산 세팅 가드</h1>
+ <div class="sub">네이버/매체 관리자에 입력하기 전·후로 일예산을 검사합니다 · 데이터는 이 브라우저에만 저장됩니다</div>
+</div>
+
+<div class="card">
+ <h2>① 빠른 검사</h2>
+ <p class="d">관리자에 숫자를 넣기 <b>직전에</b> 여기에 먼저 쳐보세요.</p>
+ <input type="text" id="quick" placeholder="예: 85957" style="width:220px;font-size:16px" inputmode="numeric">
+ <div class="big" id="quickOut"></div>
+</div>
+
+<div class="card">
+ <h2>② 예산 매핑 (믹스 기준값)</h2>
+ <p class="d">캠페인별 <b>의도한 일예산</b>을 한 줄씩 「캠페인명 [탭 또는 공백] 금액」으로 넣어두세요.
+ 저장해두면 이 페이지에 계속 남아서 <b>언제든 다시 볼 수 있습니다.</b></p>
+ <textarea id="mix" placeholder="B2B 사무가구	85957
+아웃라인의자	50000
+책상세트	120000"></textarea>
+ <div class="row">
+  <button id="saveMix">매핑 저장</button>
+  <span class="saved" id="savedMsg">저장됨 ✓</span>
+  <span class="cnt" id="mixCnt"></span>
+ </div>
+</div>
+
+<div class="card">
+ <h2>③ 실제 세팅값 검사</h2>
+ <p class="d">관리자에 입력한(또는 입력할) 값을 「캠페인명 [탭/공백] 일예산」으로 붙여넣고 검사를 누르세요.
+ 기준 금액 이상이거나, 매핑 대비 <b>×10 / ×100</b>(0이 더 붙은 패턴)이면 바로 경고합니다.</p>
+ <div class="row" style="margin:0 0 10px">
+  <label class="cnt">경고 기준: ₩</label><input type="text" class="thr" id="thr" value="500,000" inputmode="numeric">
+ </div>
+ <textarea id="actual" placeholder="B2B 사무가구	8595700
+아웃라인의자	50000"></textarea>
+ <div class="row"><button id="check">검사</button><button class="ghost" id="clear">지우기</button></div>
+ <div class="banner err" id="bErr" style="margin-top:12px"></div>
+ <div class="banner ok" id="bOk" style="margin-top:12px">✓ 모든 항목이 기준 이내이고 매핑과 일치합니다</div>
+ <div id="res"></div>
+ <div class="hint">판정 기준 · <b>🚨 위험</b>: 기준 금액 이상 또는 매핑값의 ×10/×100 · <b>⚠️ 확인</b>: 매핑값과 ±20% 초과 차이 ·
+ <b>✓ 정상</b>: 기준 이내 + 매핑 일치 · <b>—</b>: 매핑에 없는 캠페인</div>
+</div>
+
+</div><script>
+const $=id=>document.getElementById(id);
+const num=s=>{const n=parseFloat(String(s).replace(/[₩,\s원]/g,''));return isFinite(n)?n:null};
+const fmt=n=>'₩'+Math.round(n).toLocaleString();
+const LS={mix:'bg_mix',thr:'bg_thr'};
+function getThr(){return num($('thr').value)||500000}
+
+/* 매핑 저장/복원 */
+try{const m=localStorage.getItem(LS.mix);if(m)$('mix').value=m;
+    const t=localStorage.getItem(LS.thr);if(t)$('thr').value=t;}catch(e){}
+function parseLines(t){
+  return t.split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+    const m=l.match(/^(.*?)[\t ]+([₩\d,\.]+원?)$/);
+    if(!m)return null;
+    const b=num(m[2]);
+    return b===null?null:{name:m[1].trim(),budget:b};
+  }).filter(Boolean);
+}
+function mixMap(){const o={};parseLines($('mix').value).forEach(r=>o[r.name.replace(/\s+/g,'')]=r.budget);return o}
+function updMixCnt(){const n=Object.keys(mixMap()).length;$('mixCnt').textContent=n?`${n}개 캠페인 저장됨`:''}
+$('saveMix').onclick=()=>{
+  try{localStorage.setItem(LS.mix,$('mix').value);localStorage.setItem(LS.thr,$('thr').value);}catch(e){}
+  updMixCnt();$('savedMsg').style.opacity=1;setTimeout(()=>$('savedMsg').style.opacity=0,1500);
+};
+updMixCnt();
+
+/* 빠른 검사 */
+$('quick').oninput=()=>{
+  const v=num($('quick').value),o=$('quickOut');
+  if(v===null){o.textContent='';o.className='big';return}
+  const thr=getThr();
+  if(v>=thr){o.textContent=`🚨 ${fmt(v)} — 기준(${fmt(thr)}) 이상! 자릿수 확인`;o.className='big err'}
+  else{o.textContent=`✓ ${fmt(v)} — 기준 이내`;o.className='big ok'}
+};
+
+/* 세팅값 검사 */
+$('check').onclick=()=>{
+  const thr=getThr(),mix=mixMap(),rows=parseLines($('actual').value);
+  try{localStorage.setItem(LS.thr,$('thr').value);}catch(e){}
+  if(!rows.length){$('res').innerHTML='';$('bErr').style.display='none';$('bOk').style.display='none';return}
+  let bad=0;
+  const out=rows.map(r=>{
+    const key=r.name.replace(/\s+/g,''), intend=mix[key];
+    let cls='',st='<span class="st na">—</span>',note='매핑에 없음';
+    if(intend!==undefined){
+      const ratio=r.budget/intend;
+      if(Math.abs(ratio-100)<5||Math.abs(ratio-10)<0.5){
+        cls='bad';bad++;st='<span class="st err">🚨 위험</span>';
+        note=`매핑값 ${fmt(intend)}의 ×${Math.round(ratio)} — <b>0이 ${Math.round(ratio)===100?'2개':'1개'} 더 붙은 패턴</b>`;
+      }else if(ratio>1.2||ratio<0.8){
+        cls='warn';st='<span class="st warn">⚠️ 확인</span>';note=`매핑값 ${fmt(intend)} 대비 ${(ratio*100).toFixed(0)}%`;
+      }else{st='<span class="st ok">✓ 일치</span>';note=`매핑값 ${fmt(intend)}`;}
+    }
+    if(r.budget>=thr){if(cls!=='bad'){cls='bad';bad++;}
+      st='<span class="st err">🚨 위험</span>';
+      note+=` · <b>기준(${fmt(thr)}) 이상</b>`+(intend===undefined&&r.budget>=thr*10?'':'');}
+    return `<tr class="${cls}"><td>${st}</td><td>${r.name}</td><td>${fmt(r.budget)}</td><td style="text-align:left">${note}</td></tr>`;
+  }).join('');
+  $('res').innerHTML=`<table><thead><tr><th>판정</th><th>캠페인</th><th>입력된 일예산</th><th style="text-align:left">비고</th></tr></thead><tbody>${out}</tbody></table>`;
+  if(bad){$('bErr').innerHTML=`🚨 ${bad}건이 위험 — 관리자에 저장하기 전에 자릿수를 다시 확인하세요`;$('bErr').style.display='flex';$('bOk').style.display='none'}
+  else{$('bErr').style.display='none';$('bOk').style.display='flex'}
+};
+$('clear').onclick=()=>{$('actual').value='';$('res').innerHTML='';$('bErr').style.display='none';$('bOk').style.display='none'};
+</script></body></html>
