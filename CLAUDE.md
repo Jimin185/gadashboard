@@ -27,6 +27,23 @@
 현재 대시보드에 등록된 네이버 SA 계정: 950463(IHG), 3501415(JW메리어트하노이), 1922718(데스커).
 목록에 없는 계정은 사용자가 대시보드 화면에서 먼저 등록해야 한다.
 
+## 메타 생성 작업 (대시보드 API로 가능)
+
+`POST /api/meta/probe` `{method, path, body}`는 Graph API를 그대로 대신 호출해 주는 통로다. 조회·ON/OFF·예산 변경뿐 아니라 **캠페인·광고세트·광고·소재 생성과 타겟 수정도 된다.** 이 방식으로 광고·소재·광고세트를 실제로 만든 적이 있으니 "API로는 생성이 안 된다"고 판단하지 않는다.
+
+- 캠페인: POST `act_<계정ID>/campaigns`
+  `{name, objective:"OUTCOME_SALES"|"OUTCOME_TRAFFIC", special_ad_categories:[], status:"PAUSED", is_adset_budget_sharing_enabled:false}`
+- 광고세트: POST `act_<계정ID>/adsets`
+  `{name, campaign_id, daily_budget:<원, 정수>, billing_event:"IMPRESSIONS", optimization_goal, promoted_object:{pixel_id, custom_event_type}, start_time, end_time, status:"PAUSED", targeting:{...}}`
+  - 반경 타겟: `targeting.geo_locations.custom_locations:[{latitude, longitude, radius, distance_unit:"kilometer"}]`
+  - 관심사 ID 찾기: GET `search?type=adinterest&q=<키워드>` → `targeting.flexible_spec:[{interests:[{id,name}]}]`
+  - 픽셀·전환 이벤트·제외 타겟은 같은 계정의 기존 광고세트를 GET으로 읽어서 그대로 쓴다.
+- 기존 광고세트 복사: POST `<adset_id>/copies` `{deep_copy:true, status_option:"PAUSED"}` → 복사본에 POST `<새 adset_id>` `{name, daily_budget, targeting:{...}}`로 이름·예산·반경 등을 고친다. 기존 광고세트의 타겟도 같은 방식(POST `<adset_id>`)으로 수정할 수 있다.
+- 광고: 기존 광고의 creative_id를 재사용해 POST `act_<계정ID>/ads` `{name, adset_id, creative:{creative_id}, status:"PAUSED"}`
+  - 새 이미지·영상이 필요하면 POST `act_<계정ID>/adimages`(또는 `/advideos`) → POST `act_<계정ID>/adcreatives` 순서로 만든다.
+- 생성은 모두 **PAUSED**로 만든다. 세팅 내용(계정·캠페인·타겟·예산·일정·소재)을 사용자에게 표로 보고하고, 확인을 받은 뒤 ACTIVE로 켠다.
+- 어느 광고 계정에 만들지는 사용자에게 확인한다. 예: 온크쇼는 협력광고 계정. 다른 계정(B2B 등)의 예전 캠페인을 다시 켜서 재활용하지 않는다.
+
 ## 금액 기준
 
 - 네이버 SA: 마크업 없음, VAT 별도 금액으로 입력·비교. (`sa-insights`의 cost는 VAT 포함 → ÷1.1)
