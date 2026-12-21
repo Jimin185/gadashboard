@@ -184,6 +184,9 @@ def rr(sl, x, y, w, h, fill=None, line=None, lw=0.75, shape=MSO_SHAPE.ROUNDED_RE
     else:
         s.line.fill.background()
     s.shadow.inherit = False
+    st = s._element.find(qn("p:style"))
+    if st is not None:
+        s._element.remove(st)
     return s
 
 
@@ -305,8 +308,8 @@ W = {
       "브랜드·제품·혜택 검색 의도별 문안 분리, 그룹당 2개 이상 문안 A/B와 의도별 랜딩(기획전·상품 상세) 연결"),
  43: ("07 네이버 검색 · 파워링크", "상품·가격·구매 혜택을 반영한 **검색 확장소재** 최적화",
       "파워링크 이미지·추가제목·서브링크·가격링크에 주력 상품·가격·혜택 정보 노출, 검색 결과 내 노출 영역 확대"),
- 45: ("08 측정 · 데이터 전략", "내·외부 데이터 분석 기반의 **예산·상품·소재 운영 의사결정**",
-      "자사몰·GA4로 성과 구조 해석, 검색량·경쟁사·리테일 데이터로 시장 내 위치 판단 → 예산·SKU·소재 액션으로 연결"),
+ 45: ("08 측정 · 데이터 전략", "매체·자사몰·시장 데이터를 통합한 **상시 성과 분석 체계** 구축",
+      "매체별 광고 성과부터 자사몰 구매 행동, 경쟁사·리테일 시장 동향까지 내·외부 데이터 통합 모니터링"),
 }
 FIT = {}
 for k, (eb, tt, st) in W.items():
@@ -423,64 +426,60 @@ for k, (en, kr, how, media, kpi) in enumerate(cards):
     label(k2, kpi, 9, PINK, FB)
 tb(N1, 0.5, 6.58, 12.33, 0.22, "* 인플루언서 콘텐츠 전량이 아닌, 성과 · 브랜드 적합성 기준으로 선별한 콘텐츠에 한해 계약상 광고 사용 권한 확보", 8, FR, "A8A8A8")
 
-# ───────────────────────── 5. 신규 : 분석 결과 → 운영 액션 (242 다음) ─────────────────────────
-N2 = new_slide(E + "08 측정 · 운영 액션", em_parts("데이터 신호별 **운영 액션 기준**, 분석 결과의 예산·상품·소재 반영"),
-               "리포트 확인에서 끝내지 않고, 신호별 판단 기준과 다음 액션을 사전에 정의해 주간·월간 리뷰에서 바로 실행", "측정")
-rows = [
-    ("브랜드 검색량 증가", "NOSP · PPL · 시즌 이후 검색 수요 상승", "브랜드검색 · 파워링크 브랜드 KW 예산 상향, 소재 · 랜딩 교체", "네이버 검색"),
-    ("SKU 판매 경쟁력 확인", "쇼핑검색 SKU별 ROAS · CVR 상위", "애드부스트 · PMax 투입 상품 편입, 예산 증액", "네이버 · 구글"),
-    ("신규 고객 획득 비용 상승", "신규 CPA · nCAC 목표 초과", "소구점 · 첫 장면 · 타겟 재검증, 피로도 높은 소재 교체", "메타 · Demand Gen"),
-    ("상품 조회 대비 구매율 저조", "상세 조회 → 장바구니 → 구매 이탈", "상품 구성 · 가격 · 상세페이지 · 랜딩 개선 제안", "자사몰"),
-    ("크리에이터 매출 기여도 확인", "링크 · 쿠폰 코드 매출 상위", "계약 범위 내 2차 광고 활용, 어필리에이트 협업 확대", "메타 · 유튜브 · 어필리에이트"),
-]
-hx = [0.5, 3.05, 6.0, 10.62]
-hw = [2.45, 2.85, 4.52, 2.21]
-for t, x, w in zip(["데이터 신호", "판단 기준", "운영 액션", "적용 매체"], hx, hw):
-    s = rr(N2, x, 1.78, w, 0.4, fill=DARK, adj=0.2); label(s, t, 10)
-for j, (sig, crit, act, med) in enumerate(rows):
-    y = 2.3 + j * 0.62
-    s = rr(N2, hx[0], y, hw[0], 0.52, fill=P3, line=P2, adj=0.15); label(s, sig, 10, PINK, FB)
-    s = rr(N2, hx[1], y, hw[1], 0.52, fill=LG, adj=0.15); label(s, crit, 9.5, GRAY, FR)
-    s = rr(N2, hx[2], y, hw[2], 0.52, fill="FFFFFF", line="E4E0E3", adj=0.15); label(s, act, 10, DARK, FB)
-    s = rr(N2, hx[3], y, hw[3], 0.52, fill="FFFFFF", line="E4E0E3", adj=0.15); label(s, med, 9.5, GRAY, FR)
-box = rr(N2, 0.5, 5.5, 12.33, 1.2, fill=LG, adj=0.08)
-tb(N2, 0.75, 5.62, 2.2, 0.3, "성과 집계 기준", 12, FB, PINK)
-crit = ["매체 간 중복 전환 : 매체 리포트 합산이 아닌 GA4 · 자사몰 주문 기준 교차 검증",
-        "어필리에이트 : 링크 · 쿠폰 코드 기준 단일 귀속, 광고 전환과 중복 정산 방지",
-        "취소 · 반품 : 실결제 매출 기준 반영, 프로모션 기간 반품률 별도 확인",
-        "자연검색 키워드 : GA4 단독 분석 불가, Search Console 연동 시에 한해 활용"]
-for j, c in enumerate(crit):
-    tb(N2, 0.75 + (j % 2) * 6.05, 5.98 + (j // 2) * 0.32, 5.9, 0.3, "·  " + c, 9.5, FR, DARK)
+# 242 : 중앙 하단 문구 변경
+for sh in S[45].shapes:
+    if sh.has_text_frame and sh.text_frame.text.strip() == "인사이트 도출 및 성과 개선":
+        rs = sh.text_frame.paragraphs[0].runs
+        rs[0].text = "한스킨 "; rs[0].font.color.rgb = RGBColor.from_string(DARK)
+        rs[1].text = "통합 성과 모니터링"; rs[1].font.color.rgb = RGBColor.from_string(PINK)
+        rs[2]._r.getparent().remove(rs[2]._r)
 
-# ───────────────────────── 6. 신규 : 실행 로드맵 (마지막) ─────────────────────────
-N3 = new_slide(E + "08 측정 · 실행 로드맵", em_parts("데이터 연동 점검부터 예산 확대까지, **검증 단계별 실행 로드맵**"),
-               "단계별 전환 기준을 충족한 소재·SKU·크리에이터만 다음 단계 예산으로 이동, 일정은 착수 후 연동 상태에 따라 협의 확정", "측정")
-steps = [
-    ("STEP 01", "착수 초기", "데이터 · 상품 연동 점검",
-     ["픽셀 · CAPI · GA4 전환 이벤트 점검", "카탈로그 · GMC 상품 피드 연동, 갱신 주기 확인", "UTM · 크리에이터 링크 · 쿠폰 코드 규칙 정의", "성과 집계 기준 합의 (중복 · 취소 · 반품)"],
-     "전환 이벤트 · 피드 오류 해소"),
-    ("STEP 02", "성과 검증", "소재 · SKU별 테스트",
-     ["소구점별 소재 A/B (메타 · Demand Gen)", "쇼핑검색 SKU 진단 → 애드부스트 · PMax 후보 선정", "신규 고객 CPA · 재구매 시점 데이터 확보", "크리에이터별 매출 기여도 확인"],
-     "목표 CPA · ROAS 충족 소재 · SKU 확인"),
-    ("STEP 03", "상시 운영", "우수 전략 확대 · 예산 재배분",
-     ["검증 SKU 애드부스트 · PMax 확장", "우수 콘텐츠 2차 활용 · 어필리에이트 확대", "구매 주기별 재구매 메시지 상시 운영", "실매출 · 고객 가치 기준 매체 예산 재배분"],
-     "월간 · 분기 리뷰로 기준 재설정"),
+# ───────────────────────── 5. 신규 243 : 분석 결과 → 운영 의사결정 (국내 퍼포먼스 마무리) ─────────────────────────
+N2 = new_slide(E + "08 측정 · 운영 의사결정", em_parts("단순 ROAS 비교를 넘어 **매출 성장 가능성이 높은 영역**에 예산 집중"),
+               "매체 성과와 실제 구매 데이터를 교차 분석해 증액·유지·개선·축소를 판단하고, 운영 결과를 다음 전략에 반영", "측정")
+rows = [
+    ("MEDIA", "매체", "매체 ROAS 상승 · 신규 고객 비중 하락", "기존 구매 수요 의존 여부 확인", "신규 획득 캠페인 예산 및 소재 재검토"),
+    ("PRODUCT", "상품", "판매량 · 전환율 · 마진 우수", "광고 확장 가능 SKU 선별", "애드부스트 · PMax 상품 편입 및 예산 증액"),
+    ("CREATIVE", "소재", "CTR 우수 · 구매율 저조", "소구점과 구매 메시지 적합성 점검", "제품 USP · 혜택 · 랜딩 개선 후 재검증"),
+    ("CUSTOMER", "고객", "특정 SKU 구매 고객의 재구매율 우수", "고객 생애가치가 높은 상품군 확인", "신규 획득 및 재구매 캠페인 투자 검토"),
+    ("MARKET", "시장", "브랜드 검색량 · 카테고리 수요 상승", "추가 판매 수요 확보 가능성 검토", "검색광고 예산 및 프로모션 운영 확대"),
 ]
-SW, SG, SY = 3.95, 0.24, 1.85
-for k, (no, ph, name, items, gate) in enumerate(steps):
-    x = 0.5 + k * (SW + SG)
-    ch = rr(N3, x, SY, SW + 0.15, 0.62, fill=[LG, P2, PINK][k], shape=MSO_SHAPE.CHEVRON if k else MSO_SHAPE.PENTAGON)
-    label(ch, f"{no}  ·  {ph}", 12, "FFFFFF" if k == 2 else (PINK if k == 1 else GRAY), FB)
-    rr(N3, x, SY + 0.8, SW, 3.25, fill="FFFFFF", line="E4E0E3")
-    tb(N3, x + 0.25, SY + 0.98, SW - 0.5, 0.3, name, 14, FB, DARK)
-    for j, it in enumerate(items):
-        y = SY + 1.5 + j * 0.5
-        c = rr(N3, x + 0.25, y + 0.03, 0.24, 0.24, fill=P2, shape=MSO_SHAPE.OVAL); label(c, str(j + 1), 8, PINK)
-        tb(N3, x + 0.6, y, SW - 0.85, 0.45, it, 10, FR, GRAY)
-    g = rr(N3, x + 0.25, SY + 3.5, SW - 0.5, 0.4, fill=DARK if k < 2 else PINK, adj=0.3)
-    label(g, ("다음 단계 기준  " if k < 2 else "운영 기준  ") + gate, 9, "FFFFFF", FB)
-tb(N3, 0.5, 6.35, 12.33, 0.3, [("핵심  ", FB, PINK), ("전 상품 · 전 매체 동시 확대가 아닌, 검증된 콘텐츠 · SKU · 고객 모수 순서로 예산 확대", FB, DARK)], 12)
-tb(N3, 0.5, 6.72, 12.33, 0.22, "* 단계별 기간과 예산 이동 시점은 미확정 : 착수 후 데이터 연동 상태 · 집행 실적에 따라 광고주와 협의해 확정", 8, FR, "A8A8A8")
+CX = [(0.5, 1.6), (2.3, 3.05), (5.75, 3.05), (9.2, 3.63)]   # (x, w)
+HY, RY, RH, RG = 1.72, 2.28, 0.58, 0.1
+heads = [("AREA", "분석 영역", LG, GRAY), ("DATA SIGNAL", "데이터 신호", DARK, "FFFFFF"),
+         ("PERFORMANCE DIAGNOSIS", "판단 기준", DARK, "FFFFFF"), ("ACTION", "운영 액션", PINK, "FFFFFF")]
+for (x, w), (en, ko, f, c) in zip(CX, heads):
+    h = rr(N2, x, HY, w, 0.42, fill=f, adj=0.2)
+    tb(N2, x, HY, w, 0.42, [(en + "  ", FB, c), (ko, FR, c)], 10, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+def arrow(x, y, col):
+    t = rr(N2, x, y, 0.16, 0.2, fill=col, shape=MSO_SHAPE.ISOSCELES_TRIANGLE); t.rotation = 90
+for k in range(1, 3):
+    arrow(CX[k][0] + CX[k][1] + 0.12, HY + 0.11, "C9C2C7" if k == 1 else PINK)
+for j, (en, ko, sig, crit, act) in enumerate(rows):
+    y = RY + j * (RH + RG)
+    rr(N2, CX[0][0], y, CX[0][1], RH, fill=LG, adj=0.15)
+    tb(N2, CX[0][0], y + 0.07, CX[0][1], 0.25, en, 11, FB, DARK, align=PP_ALIGN.CENTER)
+    tb(N2, CX[0][0], y + 0.31, CX[0][1], 0.2, ko, 8.5, FR, GRAY, align=PP_ALIGN.CENTER)
+    s1 = rr(N2, CX[1][0], y, CX[1][1], RH, fill="FFFFFF", line="DCD6DA", adj=0.15); label(s1, sig, 11, DARK, FR)
+    s2 = rr(N2, CX[2][0], y, CX[2][1], RH, fill="FFFFFF", line="DCD6DA", adj=0.15); label(s2, crit, 11, DARK, FR)
+    s3 = rr(N2, CX[3][0], y, CX[3][1], RH, fill=PINK, adj=0.15); label(s3, act, 11.5, "FFFFFF", FB)
+    arrow(CX[1][0] + CX[1][1] + 0.12, y + RH / 2 - 0.1, "C9C2C7")
+    arrow(CX[2][0] + CX[2][1] + 0.12, y + RH / 2 - 0.1, PINK)
+# 하단 순환 프로세스
+PY = 5.74
+tb(N2, 0.5, PY, 1.6, 0.44, [("OPERATING LOOP", FB, PINK)], 10, anchor=MSO_ANCHOR.MIDDLE)
+steps = ["데이터 분석", "운영 의사결정", "실행", "성과 재검증 → 다음 전략 반영"]
+SWd, SGd, SX = 2.18, 0.4, 2.3
+for k, st in enumerate(steps):
+    x = SX + k * (SWd + SGd)
+    w_ = SWd if k < 3 else 12.83 - x
+    s = rr(N2, x, PY, w_, 0.44, fill=P3 if k != 1 else PINK, line=None if k == 1 else P2, adj=0.5)
+    label(s, st, 11.5, "FFFFFF" if k == 1 else PINK, FB)
+    if k < 3:
+        arrow(x + SWd + 0.13, PY + 0.12, PINK)
+tb(N2, 0.5, 6.36, 12.33, 0.5, [
+    [("* 제시된 데이터 신호는 운영 판단 기준 예시로, 한스킨 실제 성과 아님", FR, "A8A8A8")],
+    [("* 자사몰 주문은 매출 검증 기준, GA4·UTM·주문 ID 등 추적 가능 데이터와 합의된 어트리뷰션 기준 내 교차 분석 (전체 주문의 광고 기여 추적 아님) · 미식별 주문·중복 전환·취소·반품·리테일 판매는 별도 집계", FR, "A8A8A8")]], 7.5, ls=1.15)
 
 # ───────────────────────── 7. 정적 페이지 번호 제거 (레이아웃 자동 번호 사용) ─────────────────────────
 for sl in S:
@@ -492,8 +491,8 @@ for sl in S:
 lst = prs.slides._sldIdLst
 ids = list(lst)
 orig = ids[:46]
-n1, n2, n3 = ids[46], ids[47], ids[48]
-order = orig[0:2] + [n1] + orig[2:11] + [orig[14]] + orig[11:14] + orig[15:46] + [n2, n3]
+n1, n2 = ids[46], ids[47]
+order = orig[0:2] + [n1] + orig[2:11] + [orig[14]] + orig[11:14] + orig[15:46] + [n2]
 for e in ids:
     lst.remove(e)
 for e in order:
