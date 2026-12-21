@@ -433,16 +433,31 @@ for sh in S[45].shapes:
         rs[0].text = "한스킨 "; rs[0].font.color.rgb = RGBColor.from_string(DARK)
         rs[1].text = "통합 성과 모니터링"; rs[1].font.color.rgb = RGBColor.from_string(PINK)
         rs[2]._r.getparent().remove(rs[2]._r)
+REP = {"·  매체 API로 성과 · 비용 자동 수집, 수작업 없는 리포트": "·  매체 API 기반 성과 · 비용 자동 수집 및 리포팅 자동화",
+       "잘하고 있는지 시장 기준점으로 비교": "경쟁 브랜드 및 리테일 시장 내 한스킨의 경쟁력 진단",
+       "·  NOSP · PPL 집행 전후 브랜드 검색량으로 인지 효과 측정": "·  NOSP · PPL 캠페인 집행 전후 브랜드 검색 수요 변화 분석"}
+for sh in S[45].shapes:
+    if sh.has_text_frame:
+        for para in sh.text_frame.paragraphs:
+            if para.text in REP:
+                para.runs[0].text = REP[para.text]
+                for r in para.runs[1:]:
+                    r._r.getparent().remove(r._r)
+# 242 : 그림자 · 입체 효과 제거 (테마 effectRef 무력화)
+def flat(sl):
+    for e in sl.shapes._spTree.iter(qn("a:effectRef")):
+        e.set("idx", "0")
+flat(S[45])
 
 # ───────────────────────── 5. 신규 243 : 분석 결과 → 운영 의사결정 (국내 퍼포먼스 마무리) ─────────────────────────
-N2 = new_slide(E + "08 측정 · 운영 의사결정", em_parts("단순 ROAS 비교를 넘어 **매출 성장 가능성이 높은 영역**에 예산 집중"),
+N2 = new_slide(E + "08 측정 · 운영 의사결정", em_parts("**실매출 · 신규 고객 · 상품 수익성**을 기준으로 광고 예산 재배분"),
                "매체 성과와 실제 구매 데이터를 교차 분석해 증액·유지·개선·축소를 판단하고, 운영 결과를 다음 전략에 반영", "측정")
 rows = [
-    ("MEDIA", "매체", "매체 ROAS 상승 · 신규 고객 비중 하락", "기존 구매 수요 의존 여부 확인", "신규 획득 캠페인 예산 및 소재 재검토"),
-    ("PRODUCT", "상품", "판매량 · 전환율 · 마진 우수", "광고 확장 가능 SKU 선별", "애드부스트 · PMax 상품 편입 및 예산 증액"),
-    ("CREATIVE", "소재", "CTR 우수 · 구매율 저조", "소구점과 구매 메시지 적합성 점검", "제품 USP · 혜택 · 랜딩 개선 후 재검증"),
-    ("CUSTOMER", "고객", "특정 SKU 구매 고객의 재구매율 우수", "고객 생애가치가 높은 상품군 확인", "신규 획득 및 재구매 캠페인 투자 검토"),
-    ("MARKET", "시장", "브랜드 검색량 · 카테고리 수요 상승", "추가 판매 수요 확보 가능성 검토", "검색광고 예산 및 프로모션 운영 확대"),
+    ("MEDIA", "매체", "매체 ROAS 상승 · 신규 고객 비중 하락", "기존 고객 매출 의존도 · 신규 고객 CPA 비교", "신규 · 기존 고객 캠페인 예산 재배분"),
+    ("PRODUCT", "상품", "판매량 · 전환율 · 마진 우수", "상품별 수익성 · 판매량 · 재고 검토", "우수 SKU 애드부스트 · PMax 확장"),
+    ("CREATIVE", "소재", "CTR 우수 · 구매율 저조", "소구점별 CTR · CVR 및 랜딩 이탈 분석", "비효율 소재 교체 · 우수 소구점 확대"),
+    ("CUSTOMER", "고객", "특정 SKU 구매 고객의 재구매율 우수", "상품별 재구매율 · 누적 구매액 비교", "고가치 고객군 획득 및 재구매 예산 확대"),
+    ("MARKET", "시장", "브랜드 검색량 · 카테고리 수요 상승", "브랜드 · 카테고리 검색 수요 변화 확인", "수요 상승 시점에 검색 예산 선제적 확대"),
 ]
 CX = [(0.5, 1.6), (2.3, 3.05), (5.75, 3.05), (9.2, 3.63)]   # (x, w)
 HY, RY, RH, RG = 1.72, 2.28, 0.58, 0.1
@@ -465,6 +480,7 @@ for j, (en, ko, sig, crit, act) in enumerate(rows):
     s3 = rr(N2, CX[3][0], y, CX[3][1], RH, fill=PINK, adj=0.15); label(s3, act, 11.5, "FFFFFF", FB)
     arrow(CX[1][0] + CX[1][1] + 0.12, y + RH / 2 - 0.1, "C9C2C7")
     arrow(CX[2][0] + CX[2][1] + 0.12, y + RH / 2 - 0.1, PINK)
+flat(N2)
 # 하단 순환 프로세스
 PY = 5.74
 tb(N2, 0.5, PY, 1.6, 0.44, [("OPERATING LOOP", FB, PINK)], 10, anchor=MSO_ANCHOR.MIDDLE)
