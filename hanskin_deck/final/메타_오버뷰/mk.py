@@ -17,52 +17,60 @@ T(s,11.85,7.08,1,0.2,[("52",FR,LG)],7,PP_ALIGN.RIGHT)
 cols=[("EXPANSION","신규 고객 발굴",True,"INPUT","후기 · USP · 혜택 소재",None,"META AI × Broad","구매 가능 고객 탐색","신규 구매 고객 확보","신규 고객 수 · 신규 고객 CPA"),
       ("CONVERSION","구매 전환 정교화",False,"DATA","상품별 행동 데이터","조회 · 장바구니 · 미구매","맞춤 상품 · 소재","카탈로그 · 리타겟팅","관심 고객 구매 전환","ROAS · CPA"),
       ("RETENTION","고객 가치 확대",False,"DATA","고객 구매 데이터","구매 상품 · 구매 시점","구매 주기 기반 광고","재구매 · 교차 구매","고객 생애가치 확대","재구매율 · 고객 가치")]
-CW=3.95; G=(12.33-3*CW)/2; Y0=1.68; CH=4.12
+G=0.42; CW=(12.33-2*G)/3; Y0=1.68; CH=4.55
+def icon_bars(x,y,col):
+    R(s,x,y,0.46,0.46,"FFFFFF",line=col,shape=MSO_SHAPE.OVAL)
+    for j,h in enumerate([0.1,0.17,0.24]):
+        R(s,x+0.11+j*0.09,y+0.34-h,0.06,h,col,shape=MSO_SHAPE.RECTANGLE)
+def icon_person(x,y,col):
+    R(s,x,y,0.46,0.46,"FFFFFF",line=col,shape=MSO_SHAPE.OVAL)
+    R(s,x+0.17,y+0.08,0.12,0.12,col,shape=MSO_SHAPE.OVAL)
+    R(s,x+0.11,y+0.23,0.24,0.14,col,adj=0.5)
 for k,(en,ko,hl,itag,inp,isub,mech,msub,out,kpi) in enumerate(cols):
     x=0.5+k*(CW+G)
     R(s,x,Y0,CW,CH,P3 if hl else "F4F3F4",adj=0.05)
-    # 헤더
     R(s,x+0.15,Y0+0.15,CW-0.3,0.72,P1 if hl else DK,adj=0.12)
     T(s,x+0.35,Y0+0.22,CW-0.6,0.2,[(en,FB,"FFD3E3" if hl else "B9B1B6")],8.5)
     T(s,x+0.35,Y0+0.43,CW-0.6,0.36,[(ko,FB,"FFFFFF")],15)
-    # 입력
-    iy=Y0+1.02
+    iy=Y0+1.0; ih=1.42
     if hl:
-        for j,fn in enumerate(['pdrn.png','bb.png','oil.png']):
-            R(s,x+0.35+j*0.5,iy,0.44,0.44,"FFFFFF",line="F4D3E0",shape=MSO_SHAPE.OVAL)
-            s.shapes.add_picture('img/'+fn,I(x+0.39+j*0.5),I(iy+0.04),I(0.36),I(0.36))
-        T(s,x+1.95,iy,CW-2.1,0.44,[(inp,FB,BK)],10,anchor=MSO_ANCHOR.MIDDLE)
+        cw_=(CW-0.3-2*0.08)/3; chh=1.08
+        for j,(fn,lab) in enumerate([("c_review.jpg","사용 후기형"),("c_usp.jpg","제품 USP형"),("c_offer.jpg","상품 · 혜택형")]):
+            cx=x+0.15+j*(cw_+0.08)
+            photo(s,fn,cx,iy,cw_,chh,0.5,0.4)
+            R(s,cx,iy,cw_,chh,line="F4D3E0",adj=0.04)
+            R(s,cx+0.08,iy+chh+0.07,cw_-0.16,0.24,"FFFFFF",line="F4D3E0",adj=0.5,text=lab,size=8.5,col=P1)
     else:
-        R(s,x+0.35,iy,CW-0.7,0.6,"FFFFFF",line="D9D4D8",adj=0.12)
-        chip_=R(s,x+0.5,iy+0.17,0.55,0.24,DK,adj=0.5,text=itag,size=7)
-        T(s,x+1.15,iy+0.06,CW-1.6,0.25,[(inp,FB,BK)],10)
-        T(s,x+1.15,iy+0.31,CW-1.6,0.22,[(isub,FR,GRAY)],8.5)
-    ay=iy+0.66
-    line(s,x+CW/2,ay,x+CW/2,ay+0.22,P1 if hl else "9E969B",1.25,arrow=True)
-    # 메커니즘
-    my=ay+0.28
-    R(s,x+0.35,my,CW-0.7,0.72,"FFFFFF",line=P1 if hl else None,adj=0.12)
-    T(s,x+0.35,my+0.1,CW-0.7,0.3,[(mech,FB,BK)],13,PP_ALIGN.CENTER)
-    T(s,x+0.35,my+0.42,CW-0.7,0.22,[(msub,FR,GRAY)],9,PP_ALIGN.CENTER)
-    line(s,x+CW/2,my+0.78,x+CW/2,my+1.0,P1 if hl else "9E969B",1.25,arrow=True)
-    # 성과
-    oy=my+1.06
-    T(s,x+0.2,oy,CW-0.4,0.36,[(out,FB,P1 if hl else BK)],14,PP_ALIGN.CENTER,MSO_ANCHOR.MIDDLE)
-    line(s,x+0.4,oy+0.48,x+CW-0.4,oy+0.48,"E9B5C9" if hl else "D9D4D8",0.75)
-    T(s,x+0.2,oy+0.56,CW-0.4,0.2,[("KPI",FB,P1 if hl else GRAY)],8,PP_ALIGN.CENTER)
-    T(s,x+0.2,oy+0.76,CW-0.4,0.25,[(kpi,FB,BK)],10.5,PP_ALIGN.CENTER)
+        R(s,x+0.35,iy,CW-0.7,ih,"FFFFFF",adj=0.08)
+        (icon_bars if k==1 else icon_person)(x+CW/2-0.23,iy+0.17,DK)
+        T(s,x+0.35,iy+0.72,CW-0.7,0.32,[(inp,FB,BK)],13.5,PP_ALIGN.CENTER)
+        T(s,x+0.35,iy+1.04,CW-0.7,0.24,[(isub,FR,GRAY)],9.5,PP_ALIGN.CENTER)
+    ay=iy+ih+0.04
+    line(s,x+CW/2,ay,x+CW/2,ay+0.2,P1 if hl else "9E969B",1.25,arrow=True)
+    my=ay+0.24
+    R(s,x+0.35,my,CW-0.7,0.66,"FFFFFF",line=P1 if hl else None,adj=0.12)
+    T(s,x+0.35,my+0.08,CW-0.7,0.3,[(mech,FB,BK)],13,PP_ALIGN.CENTER)
+    T(s,x+0.35,my+0.39,CW-0.7,0.22,[(msub,FR,GRAY)],9,PP_ALIGN.CENTER)
+    line(s,x+CW/2,my+0.7,x+CW/2,my+0.9,P1 if hl else "9E969B",1.25,arrow=True)
+    oy=my+0.94
+    T(s,x+0.2,oy,CW-0.4,0.34,[(out,FB,P1 if hl else BK)],14,PP_ALIGN.CENTER,MSO_ANCHOR.MIDDLE)
+    line(s,x+0.4,oy+0.42,x+CW-0.4,oy+0.42,"E9B5C9" if hl else "D9D4D8",0.75)
+    T(s,x+0.2,oy+0.49,CW-0.4,0.2,[("KPI",FB,P1 if hl else GRAY)],8,PP_ALIGN.CENTER)
+    T(s,x+0.2,oy+0.69,CW-0.4,0.25,[(kpi,FB,BK)],10.5,PP_ALIGN.CENTER)
     if k<2:
-        line(s,x+CW+0.03,Y0+0.51,x+CW+G-0.03,Y0+0.51,"9E969B",1.25,arrow=True)
-# DATA LOOP
-LY=6.0
-R(s,0.5,LY,12.33,0.62,"FFFFFF",line=P1,adj=0.18)
-R(s,0.7,LY+0.17,1.25,0.28,P1,adj=0.5,text="DATA LOOP",size=8.5)
-T(s,2.1,LY,7.5,0.62,[("구매 고객 데이터와 우수 소구점을 다시 ",FB,BK),("신규 고객 발굴",FB,P1),("에 활용",FB,BK)],12,anchor=MSO_ANCHOR.MIDDLE)
-T(s,8.6,LY,4.05,0.62,[("RETENTION 구매 데이터 · 소구점 성과 → EXPANSION 타겟 · 소재",FR,GRAY)],8.5,PP_ALIGN.RIGHT,MSO_ANCHOR.MIDDLE)
-# 루프 연결선: RETENTION 하단 → 루프 바 / 루프 바 → EXPANSION 하단
+        ar=s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW,I(x+CW+0.05),I(Y0+0.3),I(G-0.1),I(0.42))
+        ar.fill.solid(); ar.fill.fore_color.rgb=RGBColor.from_string(P1 if k==0 else "6E666B"); ar.line.fill.background()
+# DATA LOOP: RETENTION → 루프 → EXPANSION (오른쪽 → 왼쪽)
+LY=6.36; LH=0.5; BW_=6.3; BX=(13.333-BW_)/2; mid=LY+LH/2
 xr=0.5+2*(CW+G)+CW/2; xl=0.5+CW/2
-line(s,xr,Y0+CH,xr,LY,"9E969B",1.25,arrow=True)
-line(s,xl,LY,xl,Y0+CH+0.02,P1,1.25,arrow=True)
+PK=P1
+line(s,xr,Y0+CH,xr,mid,PK,2.25)
+line(s,xr,mid,BX+BW_,mid,PK,2.25)
+R(s,BX,LY,BW_,LH,"FFFFFF",line=P1,adj=0.5)
+R(s,BX+0.15,LY+0.12,1.15,0.26,P1,adj=0.5,text="DATA LOOP",size=8.5)
+T(s,BX+1.42,LY,BW_-1.55,LH,[("구매 고객 데이터와 우수 소구점을 다시 ",FB,BK),("신규 고객 발굴",FB,P1),("에 활용",FB,BK)],11.5,anchor=MSO_ANCHOR.MIDDLE)
+line(s,BX,mid,xl,mid,PK,2.25)
+line(s,xl,mid,xl,Y0+CH+0.03,PK,2.25,arrow=True)
 for e in s._element.iter(qn('a:effectRef')): e.set('idx','0')
 for p_ in s._element.iter(qn('a:p')):
     for e in p_.findall(qn('a:endParaRPr')): p_.remove(e); p_.append(e)
