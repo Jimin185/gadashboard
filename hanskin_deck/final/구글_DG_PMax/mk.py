@@ -30,18 +30,19 @@ def rnd(p,adj=8000):
     return p
 s=prs.slides.add_slide(prs.slide_layouts[6])
 head(s,"PERFORMANCE MEDIA · 05 구글 · DEMAND GEN CAMPAIGN STRATEGY",
-     [("고객의 ",FB,BK2),("관심 신호",FB,P1),("와 콘텐츠 · 상품 피드 결합을 통한 신규 구매 수요 확대",FB,BK2)],
+     [("고객 ",FB,BK2),("관심 신호",FB,P1),("와 콘텐츠 · 상품 피드 결합을 통한 ",FB,BK2),("구매 전환 확대",FB,P1)],
      "구매 의도별 오디언스 구성과 콘텐츠 · 상품 매칭 테스트를 통한 우수 구매 소구점 확장","운영 예시")
 LX=0.5; LW=7.9
 cws=[2.45,3.35,LW-2.45-3.35]; cx=[LX,LX+cws[0],LX+cws[0]+cws[1]]
-HY=1.7; HH=0.4
+T(s,LX,1.66,LW,0.26,[("고객 탐색 방향별 오디언스 × 크리에이티브 × 연계 상품",FB,P1)],10.5)
+HY=1.96; HH=0.4
 for k,h in enumerate(["고객 탐색 방향","크리에이티브","연계 상품"]):
     T(s,cx[k]+0.1,HY,cws[k]-0.1,HH,[(h,FB,BK)],11.5,anchor=MSO_ANCHOR.MIDDLE)
 line(s,LX,HY+HH,LX+LW,HY+HH,BK,1.25)
 rows=[("카테고리 탐색","PDRN · 수분광채 · 제품 관련 검색 기반 맞춤 세그먼트","c_usp.jpg",0.35,"제품 USP · 제형 콘텐츠",["pdrn.png"],"PDRN 광채세럼",P1),
-      ("신규 고객 확장","기존 구매 고객 기반 유사 세그먼트","c_review.jpg",0.3,"사용 후기 · 뷰티 루틴",["bb.png","oil.png"],"콘텐츠 연관 상품군",P1),
-      ("관심 고객 재접촉","영상 시청 · 상품 조회 고객","c_offer.jpg",0.55,"상품 · 혜택 콘텐츠",["pdrn.png","bb.png","oil.png"],"단독 기획세트",BK)]
-ry=HY+HH; RH=1.43
+      ("신규 고객 확장","기존 구매 고객 기반 유사 세그먼트","c_review.jpg",0.3,"사용 후기 · 뷰티 루틴",["pdrn.png","@p_skin.jpg"],"광채세럼 · 연관 스킨케어",P1),
+      ("관심 고객 재접촉","영상 시청 · 상품 조회 고객","c_offer.jpg",0.55,"상품 · 혜택 콘텐츠",["@p_set.jpg"],"단독 기획세트",BK)]
+ry=HY+HH; RH=1.36
 for i,(a_,asub,cimg,fy,ctxt,pimgs,ptxt,tc) in enumerate(rows):
     y=ry+i*RH
     T(s,cx[0]+0.1,y+0.2,cws[0]-0.3,0.3,[(a_,FB,tc)],13.5)
@@ -49,32 +50,46 @@ for i,(a_,asub,cimg,fy,ctxt,pimgs,ptxt,tc) in enumerate(rows):
     iw=cws[1]-0.3; ih=1.0
     rnd(photo(s,cimg,cx[1]+0.1,y+0.13,iw,ih,0.5,fy),9000)
     T(s,cx[1]+0.1,y+0.13+ih+0.02,iw,0.22,[(ctxt,FR,BK)],9.5)
-    ts=1.0; tx=cx[2]+0.1
+    ts=0.95; tx=cx[2]+0.1
     R(s,tx,y+0.13,ts,ts,"FCE4EE",adj=0.1)
     n=len(pimgs); ps=[0.8,0.46,0.3][n-1]
     for j,f in enumerate(pimgs):
-        px=tx+(ts-n*ps-(n-1)*0.02)/2+j*(ps+0.02); pic(s,f,px,y+0.13+(ts-ps)/2,ps)
+        px=tx+(ts-n*ps-(n-1)*0.02)/2+j*(ps+0.02)
+        if f[0]=='@': rnd(photo(s,f[1:],px if n>1 else tx,y+0.13+((ts-ps)/2 if n>1 else 0),ps if n>1 else ts,ps if n>1 else ts,0.5,0.5),10000)
+        else: pic(s,f,px,y+0.13+(ts-ps)/2,ps)
     T(s,tx+ts+0.12,y+0.13,cws[2]-ts-0.25,ts,[(ptxt,FB,BK)],10.5,anchor=MSO_ANCHOR.MIDDLE)
     line(s,LX,y+RH,LX+LW,y+RH,BD,0.75)
 # 우측
 RX=LX+LW+0.35; RW=12.83-RX
-AY=1.7; AH=2.72
+AY=1.66; AH=3.3
 R(s,RX,AY,RW,AH,"FCE4EE",adj=0.05)
-T(s,RX+0.25,AY+0.18,RW-0.5,0.32,[("크리에이티브 A/B TEST",FB,BK)],14)
-cw=(RW-0.5-0.15)/2; cy=AY+0.62; ch=1.25
-for k,(t,d1,d2) in enumerate([("A. 일반 콘텐츠","영상 · 이미지 광고",""),("B. 상품 연동 콘텐츠","영상 · 이미지","+ GMC 상품 피드")]):
-    x=RX+0.25+k*(cw+0.15)
-    R(s,x,cy,cw,ch,"FFFFFF",line=P1 if k else None,adj=0.08)
-    T(s,x+0.15,cy+0.18,cw-0.3,0.3,[(t,FB,P1 if k else BK)],12)
-    T(s,x+0.15,cy+0.58,cw-0.3,0.6,[[(d1,FR,GRAY)]]+([[(d2,FB,P1)]] if d2 else []),10,ls=1.2)
-T(s,RX+0.2,cy+ch+0.05,RW-0.4,0.45,[("동일 조건에서 ",FR,BK),("상품 피드 유무",FB,P1),("에 따른 구매 성과 비교",FR,BK)],10.5,PP_ALIGN.CENTER,MSO_ANCHOR.MIDDLE)
-BY=AY+AH+0.15
-R(s,RX,BY,RW,0.78,DK,adj=0.12)
-T(s,RX+0.25,BY,RW-0.5,0.78,[[("구매 CPA · ROAS · 첫 구매 고객 성과",FB,"FFFFFF")],[("기반 확대",FB,P1)]],13,anchor=MSO_ANCHOR.MIDDLE,ls=1.15)
-GY=BY+0.93
-R(s,RX,GY,RW,ry+3*RH-GY,GB,adj=0.08)
-T(s,RX+0.25,GY+0.13,RW-0.5,0.22,[("광고그룹 구분 원칙",FB,BK)],10)
-T(s,RX+0.25,GY+0.4,RW-0.5,0.6,[[("메시지 · 탐색 전략이 실제로 다를 때만 분리",FR,GRAY)],[("모수가 적은 세그먼트는 통합 운영",FR,GRAY)]],9.5,ls=1.25)
+T(s,RX+0.25,AY+0.15,RW-0.5,0.3,[("크리에이티브 A/B TEST",FB,BK)],13)
+cw=(RW-0.5-0.15)/2; cy=AY+0.55; ch=2.2
+for k in range(2):
+    x=RX+0.25+k*(cw+0.15); hl=k==1
+    R(s,x,cy,cw,ch,"FFFFFF",line=P1 if hl else None,adj=0.06)
+    T(s,x+0.12,cy+0.1,cw-0.24,0.26,[(["A. 일반 콘텐츠","B. 상품 연동 콘텐츠"][k],FB,P1 if hl else BK)],11)
+    T(s,x+0.12,cy+0.37,cw-0.24,0.22,[("영상 · 이미지 광고",FR,GRAY)] if not hl else [("영상 · 이미지 ",FR,GRAY),("+ 상품 피드",FB,P1)],8.5)
+    iw=cw-0.24
+    if not hl:
+        rnd(photo(s,"c_usp.jpg",x+0.12,cy+0.66,iw,1.42,0.5,0.4),6000)
+    else:
+        rnd(photo(s,"c_usp.jpg",x+0.12,cy+0.66,iw,0.86,0.5,0.35),8000)
+        tw=(iw-0.1)/3
+        for j,(f,lab) in enumerate([("@pdrn","본품"),("p_set.jpg","기획세트"),("p_skin.jpg","스킨케어")]):
+            tx=x+0.12+j*(tw+0.05); ty=cy+1.58
+            if f[0]=='@':
+                R(s,tx,ty,tw,0.36,"FFF2F6",line="F4D3E0",adj=0.12); pic(s,"pdrn.png",tx+tw/2-0.16,ty+0.02,0.32)
+            else:
+                rnd(photo(s,f,tx,ty,tw,0.36,0.5,0.5),12000)
+            T(s,tx-0.05,ty+0.38,tw+0.1,0.18,[(lab,FB,P1)],7,PP_ALIGN.CENTER)
+T(s,RX+0.2,cy+ch+0.06,RW-0.4,0.42,[("동일 조건에서 ",FR,BK),("상품 피드 유무",FB,P1),("에 따른 구매 성과 비교",FR,BK)],10,PP_ALIGN.CENTER,MSO_ANCHOR.MIDDLE)
+BY=AY+AH+0.12
+R(s,RX,BY,RW,0.72,DK,adj=0.12)
+T(s,RX+0.25,BY,RW-0.5,0.72,[[("구매 CPA · ROAS · 첫 구매 고객 성과",FB,"FFFFFF")],[("기반 확대",FB,P1)]],12,anchor=MSO_ANCHOR.MIDDLE,ls=1.1)
+GY=BY+0.84
+R(s,RX,GY,RW,ry+3*RH-GY,GB,adj=0.1)
+T(s,RX+0.25,GY,RW-0.5,ry+3*RH-GY,[[("광고그룹 구분 원칙",FB,BK)],[("메시지 · 탐색 전략이 다를 때만 분리, 소규모 모수는 통합",FR,GRAY)]],9,anchor=MSO_ANCHOR.MIDDLE,ls=1.2)
 T(s,0.5,ry+3*RH+0.1,12.33,0.2,[("* 고객군 · 소재 · 연계 상품 매칭은 운영 예시이며, 한스킨 실데이터 기반으로 확정",FR,LG)],8)
 finish(s)
 
@@ -134,11 +149,11 @@ for k,(n,hc,role,d,ctl) in enumerate(cards):
 ky=cy+ch+0.15
 R(s,RX,ky,RW,1.42,P3,line="F4D3E0",adj=0.08)
 T(s,RX+0.2,ky+0.14,RW-0.4,0.3,[("카니발라이제이션 최소화",FB,P1)],12.5)
-T(s,RX+0.2,ky+0.5,RW-0.4,0.85,[[("PMax ",FR,BK),("브랜드 텍스트 검색 노출은 제한",FB,BK),("하되,",FR,BK)],[("브랜드 상품의 ",FR,BK),("쇼핑 노출은 유지",FB,P1),("하는 방향으로 테스트",FR,BK)],[("동일 검색어는 SA 정확일치 키워드가 우선되도록 관리",FR,GRAY)]],9.5,ls=1.3)
+T(s,RX+0.2,ky+0.5,RW-0.4,0.85,[[("PMax ",FR,BK),("브랜드 텍스트 검색 노출은 제한",FB,BK),("하되,",FR,BK)],[("브랜드 상품의 ",FR,BK),("쇼핑 노출은 유지",FB,P1),("하는 방향으로 테스트",FR,BK)],[("동일 검색어에 대해 노출 자격을 충족하는 SA 정확일치 키워드 우선 활용",FR,GRAY)]],9.5,ls=1.3)
 jy=ky+1.55
 R(s,RX,jy,RW,0.66,DK,adj=0.15)
 T(s,RX,jy+0.07,RW,0.2,[("성과 판단",FB,"B9B1B6")],8,PP_ALIGN.CENTER)
-T(s,RX,jy+0.27,RW,0.3,[("SA + PMax 통합 매출 · 신규 고객 획득",FB,"FFFFFF")],11.5,PP_ALIGN.CENTER)
+T(s,RX,jy+0.27,RW,0.3,[("SA · PMax 통합 광고비 대비 ",FB,"FFFFFF"),("공식몰 실매출",FB,P1),(" · 신규 고객 획득 성과",FB,"FFFFFF")],10.5,PP_ALIGN.CENTER)
 T(s,0.5,6.68,12.33,0.2,[("* 제품군 · SKU 분류는 운영 예시이며, 한스킨 판매 데이터 기반으로 확정",FR,LG)],8)
 finish(s)
 prs.save('구글_DG_PMax_운영전략.pptx')
