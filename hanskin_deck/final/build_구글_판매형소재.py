@@ -53,40 +53,41 @@ rows=[("운영 목적","신규 구매 수요 발굴","상품군별 판매 확대
       ("활용 방식","콘텐츠 + 상품 피드\n광고별 소구점 테스트","제품군별 에셋 그룹\n+ 상품 피드 연계"),
       ("성과 판단","광고 · 캠페인 단위\nCPA · ROAS","에셋 그룹 · 캠페인 단위\nCPA · ROAS"),
       ("확장 방향","우수 소구점 중심\n소재 변주 및 확장","효율 우수 캠페인\n예산 확대")]
-hh=0.42; rh=0.7
-tbl=s.shapes.add_table(len(rows)+1,3,I(X),I(2.05),I(W),I(hh+rh*len(rows))).table
+rows.append(("공통 자산","인플루언서 콘텐츠 · 메타 우수 소재 · GMC 상품 피드",""))
+hh=0.36; rh=0.83
+n=len(rows)+1
+tbl=s.shapes.add_table(n,3,I(X),I(2.05),I(W),I(hh+rh*len(rows))).table
 tp=tbl._tbl.find(qn('a:tblPr'))
-for a in ('firstRow','bandRow'): tp.set(a,'0')
+for a_ in ('firstRow','bandRow'): tp.set(a_,'0')
 sid_=tp.find(qn('a:tableStyleId'))
 if sid_ is not None: tp.remove(sid_)
 for j,w in enumerate(cw): tbl.columns[j].width=I(w)
-def cell(r,c,txt,font,size,col,fill):
+def cell(r,c,txt,font,size,col,fill=None,bottom="E4E0E3"):
     ce=tbl.cell(r,c); ce.text=""; ce.vertical_anchor=MSO_ANCHOR.MIDDLE
-    ce.margin_left=ce.margin_right=I(0.06); ce.margin_top=ce.margin_bottom=0
+    ce.margin_left=I(0.14); ce.margin_right=I(0.06); ce.margin_top=ce.margin_bottom=0
     for k,ln in enumerate(txt.split('\n')):
-        p=ce.text_frame.paragraphs[0] if k==0 else ce.text_frame.add_paragraph(); p.alignment=PP_ALIGN.CENTER
-        rr=p.add_run(); rr.text=ln; rr.font.name=font; rr.font.color.rgb=RGBColor.from_string(col)
-        rr.font.size=Pt(size if k==0 or r==0 else size-1.5)
+        p=ce.text_frame.paragraphs[0] if k==0 else ce.text_frame.add_paragraph(); p.alignment=PP_ALIGN.LEFT
+        rr=p.add_run(); rr.text=ln; rr.font.name=font; rr.font.size=Pt(size); rr.font.color.rgb=RGBColor.from_string(col)
         etree.SubElement(rr._r.get_or_add_rPr(),qn('a:ea')).set('typeface',font)
-        if r in (3,) and k==1: rr.font.color.rgb=RGBColor.from_string(GRAY)
     tcPr=ce._tc.get_or_add_tcPr()
     for tag in ('a:lnL','a:lnR','a:lnT','a:lnB'):
         ln=etree.SubElement(tcPr,qn(tag))
-        if tag in ('a:lnB','a:lnR') and r>0:
-            ln.set('w','6350'); sf=etree.SubElement(ln,qn('a:solidFill')); etree.SubElement(sf,qn('a:srgbClr')).set('val',"E4E0E3")
+        if tag=='a:lnB' and bottom:
+            ln.set('w','6350'); sf=etree.SubElement(ln,qn('a:solidFill')); etree.SubElement(sf,qn('a:srgbClr')).set('val',bottom)
         else: ln.set('w','0'); etree.SubElement(ln,qn('a:noFill'))
-    sf=etree.SubElement(tcPr,qn('a:solidFill')); etree.SubElement(sf,qn('a:srgbClr')).set('val',fill)
-cell(0,0,"구분",FR,10,GRAY,GR); cell(0,1,"Demand Gen",FB,13,"FFFFFF",P1); cell(0,2,"PMax",FB,13,"FFFFFF",BK)
-for i,(a,b,c) in enumerate(rows,1):
-    cell(i,0,a,FB,10.5,BK,GR)
-    cell(i,1,b,FB if i==1 else FR,10.5,P1 if i==1 else BK,P3 if i==1 else "FFFFFF")
-    cell(i,2,c,FB if i==1 else FR,10.5,BK,"FFFFFF")
+    if fill: sf=etree.SubElement(tcPr,qn('a:solidFill')); etree.SubElement(sf,qn('a:srgbClr')).set('val',fill)
+    else: etree.SubElement(tcPr,qn('a:noFill'))
+for j,h in enumerate(["구분","Demand Gen","PMax"]): cell(0,j,h,FB,9.5,"FFFFFF",BK,None)
+for i,(a_,b_,c_) in enumerate(rows,1):
+    last=i==len(rows)
+    f=P2 if last else None
+    cell(i,0,a_,FB,10,P1,f,None if last else "E4E0E3")
+    cell(i,1,b_,FB if last else FR,10,BK if last else BK,f,None if last else "E4E0E3")
+    cell(i,2,c_,FR,10,BK,f,None if last else "E4E0E3")
+tbl.cell(len(rows),1).merge(tbl.cell(len(rows),2))
 tbl.rows[0].height=I(hh)
-for i in range(1,len(rows)+1): tbl.rows[i].height=I(rh)
-y=2.05+hh+rh*len(rows)+0.12
-R(s,X,y,W,0.62,GR,adj=0.1)
-T(s,X+0.18,y+0.1,W-0.36,0.2,[("공통 활용 자산",FB,P1)],9.5)
-T(s,X+0.18,y+0.33,W-0.36,0.22,[("인플루언서 콘텐츠 · 메타 우수 소재 · GMC 상품 피드",FB,BK)],10.5)
+for i in range(1,n): tbl.rows[i].height=I(rh)
+tbl.rows[n-1].height=I(0.55)
 # 하단 소재 운영 흐름
 R(s,0.5,6.58,12.33,0.44,GR,adj=0.2)
 T(s,0.7,6.58,1.1,0.44,[("소재 운영",FB,P1)],11,anchor=MSO_ANCHOR.MIDDLE)
