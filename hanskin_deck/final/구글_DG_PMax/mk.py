@@ -39,17 +39,17 @@ HY=1.96; HH=0.4
 for k,h in enumerate(["고객 탐색 방향","크리에이티브","연계 상품"]):
     T(s,cx[k]+0.1,HY,cws[k]-0.1,HH,[(h,FB,BK)],11.5,anchor=MSO_ANCHOR.MIDDLE)
 line(s,LX,HY+HH,LX+LW,HY+HH,BK,1.25)
-rows=[("카테고리 탐색","PDRN · 수분광채 · 제품 관련 검색 기반 맞춤 세그먼트","c_usp.jpg",0.35,"제품 USP · 제형 콘텐츠",["pdrn.png"],"PDRN 광채세럼",P1),
-      ("신규 고객 확장","기존 구매 고객 기반 유사 세그먼트","c_review.jpg",0.3,"사용 후기 · 뷰티 루틴",["pdrn.png","@p_skin.jpg"],"광채세럼 · 연관 스킨케어",P1),
-      ("관심 고객 재접촉","영상 시청 · 상품 조회 고객","c_offer.jpg",0.55,"상품 · 혜택 콘텐츠",["@p_set.jpg"],"단독 기획세트",BK)]
+rows=[("카테고리 탐색","PDRN · 수분광채 · 제품 관련 검색 기반 맞춤 세그먼트","s_usp.jpg",("제품 USP형","수분광채 · PDRN 성분 · 제형"),0,["pdrn.png"],"PDRN 광채세럼",P1),
+      ("신규 고객 확장","기존 구매 고객 기반 유사 세그먼트","s_review.jpg",("사용 후기형","실사용 모델 · 뷰티 루틴"),0,["pdrn.png","@p_skin.jpg"],"광채세럼 · 연관 스킨케어",P1),
+      ("관심 고객 재접촉","영상 시청 · 상품 조회 고객","s_offer.jpg",("상품 · 혜택형","단독 기획세트 · 기간 한정 혜택"),0,["@p_set.jpg"],"단독 기획세트",BK)]
 ry=HY+HH; RH=1.36
-for i,(a_,asub,cimg,fy,ctxt,pimgs,ptxt,tc) in enumerate(rows):
+for i,(a_,asub,cimg,ctxt,_z,pimgs,ptxt,tc) in enumerate(rows):
     y=ry+i*RH
     T(s,cx[0]+0.1,y+0.2,cws[0]-0.3,0.3,[(a_,FB,tc)],13.5)
     T(s,cx[0]+0.1,y+0.55,cws[0]-0.4,0.6,[(asub,FR,GRAY)],9.5,ls=1.2)
-    iw=cws[1]-0.3; ih=1.0
-    rnd(photo(s,cimg,cx[1]+0.1,y+0.13,iw,ih,0.5,fy),9000)
-    T(s,cx[1]+0.1,y+0.13+ih+0.02,iw,0.22,[(ctxt,FR,BK)],9.5)
+    th=1.05; ty=y+(RH-th)/2
+    pic(s,cimg,cx[1]+0.1,ty,th); R(s,cx[1]+0.1,ty,th,th,line=BD,adj=0.0,shape=MSO_SHAPE.RECTANGLE)
+    T(s,cx[1]+0.1+th+0.18,y,cws[1]-th-0.4,RH,[[(ctxt[0],FB,BK)],[(ctxt[1],FR,GRAY)]],10.5,anchor=MSO_ANCHOR.MIDDLE,ls=1.3)
     ts=0.95; tx=cx[2]+0.1
     R(s,tx,y+0.13,ts,ts,"FCE4EE",adj=0.1)
     n=len(pimgs); ps=[0.8,0.46,0.3][n-1]
@@ -72,9 +72,9 @@ for k in range(2):
     T(s,x+0.12,cy+0.37,cw-0.24,0.22,[("영상 · 이미지 광고",FR,GRAY)] if not hl else [("영상 · 이미지 ",FR,GRAY),("+ 상품 피드",FB,P1)],8.5)
     iw=cw-0.24
     if not hl:
-        rnd(photo(s,"c_usp.jpg",x+0.12,cy+0.66,iw,1.42,0.5,0.4),6000)
+        q=1.42; pic(s,"s_usp.jpg",x+0.12+(iw-q)/2,cy+0.66,q); R(s,x+0.12+(iw-q)/2,cy+0.66,q,q,line=BD,shape=MSO_SHAPE.RECTANGLE)
     else:
-        rnd(photo(s,"c_usp.jpg",x+0.12,cy+0.66,iw,0.86,0.5,0.35),8000)
+        q=0.86; pic(s,"s_usp.jpg",x+0.12+(iw-q)/2,cy+0.66,q); R(s,x+0.12+(iw-q)/2,cy+0.66,q,q,line=BD,shape=MSO_SHAPE.RECTANGLE)
         tw=(iw-0.1)/3
         for j,(f,lab) in enumerate([("@pdrn","본품"),("p_set.jpg","기획세트"),("p_skin.jpg","스킨케어")]):
             tx=x+0.12+j*(tw+0.05); ty=cy+1.58
