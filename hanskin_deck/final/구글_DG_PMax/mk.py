@@ -100,60 +100,71 @@ head(s,"PERFORMANCE MEDIA · 05 구글 · PERFORMANCE MAX STRATEGY",
      "제품군별 소재 · 상품 피드 구성, 구매 데이터 통합 학습 및 검색광고 카니발라이제이션 관리","운영 예시")
 LX=0.5; LW=7.3
 sec(s,LX,1.68,LW,"01","캠페인 · 에셋 그룹 구조")
-R(s,LX,2.1,LW,0.5,DK,adj=0.15)
-T(s,LX+0.25,2.1,2.4,0.5,[("PMax 통합 캠페인",FB,"FFFFFF")],13,anchor=MSO_ANCHOR.MIDDLE)
-T(s,LX+2.5,2.1,LW-2.7,0.5,[("공통 구매 목표 · 전환 가치 최적화 · ",FR,"D9D4D8"),("캠페인 단위 예산",FB,P1)],10,PP_ALIGN.RIGHT,MSO_ANCHOR.MIDDLE)
-ag=[("oil.png","클렌징","세정력 · 사용 후기 · 제형","클렌징오일 · 클렌저"),
-    ("bb.png","베이스 메이크업","커버력 · 밀착 · 피부 표현","비비크림 · 컨실러"),
-    ("pdrn.png","스킨케어","수분광채 · 성분 · 사용 후기","세럼 · 크림 · 마스크")]
-g=0.15; aw=(LW-2*g)/3; ay=2.86; ah=1.78
-by_=2.73
-line(s,LX+LW/2,2.6,LX+LW/2,by_,"9E969B",1.25); line(s,LX+aw/2,by_,LX+LW-aw/2,by_,"9E969B",1.25)
-for k,(im,n,cr,pg) in enumerate(ag):
+R(s,LX,2.08,LW,0.42,DK,adj=0.15)
+T(s,LX+0.25,2.08,2.4,0.42,[("PMax 통합 캠페인",FB,"FFFFFF")],12.5,anchor=MSO_ANCHOR.MIDDLE)
+T(s,LX+2.5,2.08,LW-2.7,0.42,[("공통 구매 목표 · 전환 가치 최적화 · ",FR,"D9D4D8"),("캠페인 단위 예산",FB,P1)],9.5,PP_ALIGN.RIGHT,MSO_ANCHOR.MIDDLE)
+ag=[("oil.png","클렌징",["세정력 · 제형","클렌징오일 · 클렌저","모공 · 각질 관심","클렌징오일 · 블랙헤드"]),
+    ("bb.png","베이스 메이크업",["커버력 · 밀착","비비크림 · 컨실러","베이스 메이크업 관심","비비크림 · 커버력"]),
+    ("pdrn.png","스킨케어",["수분광채 · 성분","세럼 · 크림 · 마스크","PDRN · 광채 관심","PDRN 세럼 · 광채세럼"])]
+labs=["광고 소재","상품 그룹","오디언스 신호","검색 테마"]
+g=0.15; aw=(LW-2*g)/3; ay=2.72; rh=0.3; r0=ay+0.78; ah=0.78+4*rh+0.1
+by_=2.61
+line(s,LX+LW/2,2.5,LX+LW/2,by_,"9E969B",1.25); line(s,LX+aw/2,by_,LX+LW-aw/2,by_,"9E969B",1.25)
+for k,(im,n,vals) in enumerate(ag):
     x=LX+k*(aw+g)
     line(s,x+aw/2,by_,x+aw/2,ay-0.01,"9E969B",1.25,arrow=True)
-    R(s,x,ay,aw,ah,"FFFFFF",line=BD,adj=0.06)
-    R(s,x+0.12,ay+0.14,0.78,0.78,GB,shape=MSO_SHAPE.OVAL); pic(s,im,x+0.18,ay+0.2,0.66)
-    T(s,x+1.0,ay+0.26,aw-1.05,0.2,[(f"ASSET GROUP 0{k+1}",FB,GRAY)],8)
-    T(s,x+1.0,ay+0.46,aw-1.05,0.32,[(n,FB,P1)],13)
-    line(s,x+0.15,ay+1.04,x+aw-0.15,ay+1.04,BD,0.75)
-    T(s,x+0.15,ay+1.1,aw-0.3,0.3,[("광고 소재  ",FB,BK),(cr,FR,GRAY)],8.5,anchor=MSO_ANCHOR.MIDDLE)
-    T(s,x+0.15,ay+1.4,aw-0.3,0.3,[("상품 그룹  ",FB,BK),(pg,FR,GRAY)],8.5,anchor=MSO_ANCHOR.MIDDLE)
-T(s,LX,ay+ah+0.06,LW,0.24,[("제품군별 이미지 · 영상 · 텍스트 에셋과 ",FR,BK),("GMC 리스팅 그룹",FB,P1),("을 일치시켜 운영 (예산은 캠페인 단위 공유)",FR,BK)],9.5,PP_ALIGN.CENTER)
-sec(s,LX,5.1,LW,"02","SKU별 투자 우선순위 · GMC 맞춤 라벨")
-sk=[("HERO","매출 극대화","검증된 주력 상품",P1,"FFFFFF","FFD3E3"),
-    ("GROWTH","성장 가능성 검증","전략 육성 상품",P3,P1,P1),
-    ("PROMOTION","객단가 확대","시즌 · 기획세트",GB,BK,GRAY)]
-sy=5.52; sw=(LW-2*g)/3
-for k,(t,a,b,f,c1,c2) in enumerate(sk):
+    R(s,x,ay,aw,ah,"FFFFFF",line=BD,adj=0.05)
+    R(s,x+0.12,ay+0.1,0.58,0.58,GB,shape=MSO_SHAPE.OVAL); pic(s,im,x+0.16,ay+0.14,0.5)
+    T(s,x+0.8,ay+0.14,aw-0.85,0.2,[(f"ASSET GROUP 0{k+1}",FB,GRAY)],7.5)
+    T(s,x+0.8,ay+0.32,aw-0.85,0.3,[(n,FB,P1)],12.5)
+    R(s,x+0.06,r0+2*rh,aw-0.12,2*rh,"FFF2F6",adj=0.12)
+    line(s,x+0.12,r0-0.03,x+aw-0.12,r0-0.03,BD,0.75)
+    for j,(lb,v) in enumerate(zip(labs,vals)):
+        yy=r0+j*rh; ai=j>=2
+        T(s,x+0.14,yy,0.82,rh,[(lb,FB,P1 if ai else BK)],8,anchor=MSO_ANCHOR.MIDDLE)
+        T(s,x+0.95,yy,aw-1.0,rh,[(v,FR,BK if ai else GRAY)],8.5,anchor=MSO_ANCHOR.MIDDLE)
+    line(s,x+aw/2,ay+ah+0.18,x+aw/2,ay+ah+0.02,P1,1.5,arrow=True)
+# 공통 1st Party Data
+dy=ay+ah+0.18
+R(s,LX,dy,LW,0.56,DK,adj=0.15)
+T(s,LX+0.22,dy,3.6,0.56,[[("공통 1st Party Data",FB,"FFFFFF")],[("구매 고객 · 회원 · 사이트 방문자 · 고객 매칭 리스트",FR,"B9B1B6")]],10,anchor=MSO_ANCHOR.MIDDLE,ls=1.1)
+pl=R(s,LX+LW-3.3,dy+0.13,3.1,0.3,P1,adj=0.5,text="오디언스 신호 · 검색 테마 = AI 탐색 방향 제공",size=8.5)
+T(s,LX,dy+0.6,LW,0.2,[("* 오디언스 신호 · 검색 테마는 타겟 제한이 아닌, AI가 구매 가능 고객을 먼저 탐색하도록 돕는 힌트",FR,GRAY)],8)
+# SKU
+sec(s,LX,5.86,LW,"02","SKU별 투자 우선순위 · GMC 맞춤 라벨")
+T(s,LX+3.6,5.86,LW-3.6,0.26,[("전환 확보 후 예산 분리 필요 상품군만 캠페인 독립",FR,GRAY)],8.5,PP_ALIGN.RIGHT)
+sk=[("HERO","매출 극대화 · 주력 상품",P1,"FFFFFF","FFE3EE"),
+    ("GROWTH","성장 검증 · 육성 상품",P3,P1,P1),
+    ("PROMOTION","객단가 확대 · 기획세트",GB,BK,GRAY)]
+sy=6.24; sw=(LW-2*g)/3
+for k,(t,d,f,c1,c2) in enumerate(sk):
     x=LX+k*(sw+g)
-    R(s,x,sy,sw,0.66,f,adj=0.12)
-    T(s,x+0.18,sy,1.25,0.66,[(t,FB,c1)],12.5,anchor=MSO_ANCHOR.MIDDLE)
-    T(s,x+1.35,sy+0.1,sw-1.4,0.46,[[(a,FB,c1)],[(b,FR,c2)]],9,anchor=MSO_ANCHOR.MIDDLE,ls=1.15)
-T(s,LX,sy+0.72,LW,0.24,[("GMC 맞춤 라벨로 상품 분류",FB,BK),("  →  충분한 전환 확보 후, 예산 분리가 필요한 상품군만 캠페인 독립",FR,BK)],9.5,PP_ALIGN.CENTER)
+    R(s,x,sy,sw,0.44,f,adj=0.15)
+    T(s,x+0.15,sy,1.1,0.44,[(t,FB,c1)],11,anchor=MSO_ANCHOR.MIDDLE)
+    T(s,x+1.15,sy,sw-1.2,0.44,[(d,FR,c2)],8.5,anchor=MSO_ANCHOR.MIDDLE)
 # 우측 SA × PMax
 RX=LX+LW+0.4; RW=12.83-RX
 sec(s,RX,1.68,RW,"03","SA × PMax 검색 수요 중복 관리")
-cw=(RW-0.15)/2; cy=2.1; ch=2.45
-cards=[("검색광고 SA",DK,"검증된 검색 수요 확보","브랜드 · 제품명 · 핵심 카테고리 키워드 별도 관리","정확일치 키워드 및 입찰 · 예산 관리"),
-       ("Performance Max",P1,"추가 상품 판매 기회 확보","쇼핑 및 구글의 다양한 지면 활용","브랜드 제외 설정 · 검색어 모니터링")]
+cw=(RW-0.15)/2; cy=2.08; ch=2.2
+cards=[("검색광고 SA",DK,"검증된 검색 수요","브랜드 · 제품명 · 핵심 키워드","정확일치 · 입찰 · 예산"),
+       ("Performance Max",P1,"추가 판매 기회","쇼핑 · 구글 전 지면","브랜드 제외 · 검색어 점검")]
 for k,(n,hc,role,d,ctl) in enumerate(cards):
     x=RX+k*(cw+0.15)
     R(s,x,cy,cw,ch,"FFFFFF",line=BD if k==0 else P1,adj=0.06)
     R(s,x+0.08,cy+0.08,cw-0.16,0.4,hc,adj=0.15,text=n,size=11)
-    T(s,x+0.15,cy+0.6,cw-0.3,0.28,[(role,FB,P1 if k else BK)],10.5)
-    T(s,x+0.15,cy+0.92,cw-0.3,0.6,[(d,FR,GRAY)],9,ls=1.15)
-    line(s,x+0.15,cy+1.62,x+cw-0.15,cy+1.62,BD,0.75)
-    T(s,x+0.15,cy+1.66,cw-0.3,0.18,[("운영 관리",FB,GRAY)],7.5)
-    T(s,x+0.15,cy+1.86,cw-0.3,0.5,[(ctl,FB,BK)],9.5,ls=1.15)
+    T(s,x+0.15,cy+0.62,cw-0.3,0.28,[(role,FB,P1 if k else BK)],11)
+    T(s,x+0.15,cy+0.92,cw-0.3,0.3,[(d,FR,GRAY)],9)
+    line(s,x+0.15,cy+1.38,x+cw-0.15,cy+1.38,BD,0.75)
+    T(s,x+0.15,cy+1.46,cw-0.3,0.18,[("운영 관리",FB,GRAY)],7.5)
+    T(s,x+0.15,cy+1.66,cw-0.3,0.3,[(ctl,FB,BK)],9.5)
 ky=cy+ch+0.15
-R(s,RX,ky,RW,1.42,P3,line="F4D3E0",adj=0.08)
+R(s,RX,ky,RW,1.4,P3,line="F4D3E0",adj=0.08)
 T(s,RX+0.2,ky+0.14,RW-0.4,0.3,[("카니발라이제이션 최소화",FB,P1)],12.5)
-T(s,RX+0.2,ky+0.5,RW-0.4,0.85,[[("PMax ",FR,BK),("브랜드 텍스트 검색 노출은 제한",FB,BK),("하되,",FR,BK)],[("브랜드 상품의 ",FR,BK),("쇼핑 노출은 유지",FB,P1),("하는 방향으로 테스트",FR,BK)],[("동일 검색어에 대해 노출 자격을 충족하는 SA 정확일치 키워드 우선 활용",FR,GRAY)]],9.5,ls=1.3)
+T(s,RX+0.2,ky+0.5,RW-0.4,0.85,[[("· PMax ",FR,BK),("브랜드 텍스트 검색 노출 제한",FB,BK)],[("· 브랜드 상품 ",FR,BK),("쇼핑 노출은 유지",FB,P1)],[("· 동일 검색어는 노출 자격 충족 SA 정확일치 우선",FR,GRAY)]],9.5,ls=1.3)
 jy=ky+1.55
-R(s,RX,jy,RW,0.66,DK,adj=0.15)
-T(s,RX,jy+0.07,RW,0.2,[("성과 판단",FB,"B9B1B6")],8,PP_ALIGN.CENTER)
-T(s,RX,jy+0.27,RW,0.3,[("SA · PMax 통합 광고비 대비 ",FB,"FFFFFF"),("공식몰 실매출",FB,P1),(" · 신규 고객 획득 성과",FB,"FFFFFF")],10.5,PP_ALIGN.CENTER)
-T(s,0.5,6.68,12.33,0.2,[("* 제품군 · SKU 분류는 운영 예시이며, 한스킨 판매 데이터 기반으로 확정",FR,LG)],8)
+R(s,RX,jy,RW,0.7,DK,adj=0.15)
+T(s,RX,jy+0.08,RW,0.2,[("성과 판단",FB,"B9B1B6")],8,PP_ALIGN.CENTER)
+T(s,RX,jy+0.29,RW,0.3,[("SA · PMax 통합 광고비 대비 ",FB,"FFFFFF"),("공식몰 실매출",FB,P1),(" · 신규 고객",FB,"FFFFFF")],10.5,PP_ALIGN.CENTER)
+T(s,0.5,6.76,12.33,0.2,[("* 제품군 · 오디언스 · 검색 테마 · SKU 분류는 운영 예시이며, 한스킨 판매 데이터 기반으로 확정",FR,LG)],8)
 finish(s)
 prs.save('구글_DG_PMax_운영전략.pptx')
