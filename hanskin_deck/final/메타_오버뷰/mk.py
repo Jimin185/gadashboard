@@ -17,7 +17,7 @@ T(s,11.85,7.08,1,0.2,[("52",FR,LG)],7,PP_ALIGN.RIGHT)
 cols=[("EXPANSION","신규 고객 발굴",True,"INPUT","후기 · USP · 혜택 소재",None,"META AI × Broad","구매 가능 고객 탐색","신규 구매 고객 확보","신규 고객 수 · 신규 고객 CPA"),
       ("CONVERSION","구매 전환 정교화",False,"DATA","상품별 행동 데이터","조회 · 장바구니 · 미구매","맞춤 상품 · 소재","카탈로그 · 리타겟팅","관심 고객 구매 전환","ROAS · CPA"),
       ("RETENTION","고객 가치 확대",False,"DATA","고객 구매 데이터","구매 상품 · 구매 시점","구매 주기 기반 광고","재구매 · 교차 구매","고객 생애가치 확대","재구매율 · 고객 가치")]
-G=0.42; CW=(12.33-2*G)/3; Y0=1.68; CH=4.55
+G=0.42; CW=(12.33-2*G)/3; Y0=1.68; CH=4.64
 def icon_bars(x,y,col):
     R(s,x,y,0.46,0.46,"FFFFFF",line=col,shape=MSO_SHAPE.OVAL)
     for j,h in enumerate([0.1,0.17,0.24]):
@@ -26,6 +26,7 @@ def icon_person(x,y,col):
     R(s,x,y,0.46,0.46,"FFFFFF",line=col,shape=MSO_SHAPE.OVAL)
     R(s,x+0.17,y+0.08,0.12,0.12,col,shape=MSO_SHAPE.OVAL)
     R(s,x+0.11,y+0.23,0.24,0.14,col,adj=0.5)
+LBL=[]
 for k,(en,ko,hl,itag,inp,isub,mech,msub,out,kpi) in enumerate(cols):
     x=0.5+k*(CW+G)
     R(s,x,Y0,CW,CH,P3 if hl else "F4F3F4",adj=0.05)
@@ -55,13 +56,18 @@ for k,(en,ko,hl,itag,inp,isub,mech,msub,out,kpi) in enumerate(cols):
     oy=my+0.94
     T(s,x+0.2,oy,CW-0.4,0.34,[(out,FB,P1 if hl else BK)],14,PP_ALIGN.CENTER,MSO_ANCHOR.MIDDLE)
     line(s,x+0.4,oy+0.42,x+CW-0.4,oy+0.42,"E9B5C9" if hl else "D9D4D8",0.75)
-    T(s,x+0.2,oy+0.49,CW-0.4,0.2,[("KPI",FB,P1 if hl else GRAY)],8,PP_ALIGN.CENTER)
-    T(s,x+0.2,oy+0.69,CW-0.4,0.25,[(kpi,FB,BK)],10.5,PP_ALIGN.CENTER)
+    T(s,x+0.2,oy+0.49,CW-0.4,0.2,[("KPI",FB,P1 if hl else GRAY)],8.5,PP_ALIGN.CENTER)
+    T(s,x+0.2,oy+0.68,CW-0.4,0.32,[(kpi,FB,P1 if hl else BK)],13,PP_ALIGN.CENTER)
     if k<2:
-        ar=s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW,I(x+CW+0.05),I(Y0+0.3),I(G-0.1),I(0.42))
+        aw=(G-0.1)*0.7; ah=0.42*0.7; gc=x+CW+G/2; ac=my+0.33
+        ar=s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW,I(gc-aw/2),I(ac-ah/2+0.1),I(aw),I(ah))
+        LBL.append((gc,ac,k))
         ar.fill.solid(); ar.fill.fore_color.rgb=RGBColor.from_string(P1 if k==0 else "6E666B"); ar.line.fill.background()
+for gc,ac,k in LBL:
+    b=T(s,gc-0.7,ac-0.32,1.4,0.22,[(["반응 · 미구매 고객","구매 고객"][k],FB,P1 if k==0 else "6E666B")],7.5,PP_ALIGN.CENTER)
+    b.text_frame.word_wrap=False
 # DATA LOOP: RETENTION → 루프 → EXPANSION (오른쪽 → 왼쪽)
-LY=6.36; LH=0.5; BW_=6.3; BX=(13.333-BW_)/2; mid=LY+LH/2
+LY=6.44; LH=0.48; BW_=6.3; BX=(13.333-BW_)/2; mid=LY+LH/2
 xr=0.5+2*(CW+G)+CW/2; xl=0.5+CW/2
 PK=P1
 line(s,xr,Y0+CH,xr,mid,PK,2.25)
