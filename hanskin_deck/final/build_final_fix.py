@@ -44,6 +44,21 @@ for sh in find(S[0], lambda s: s.text_frame.text.strip() == '한국 퍼포먼스
     set_para_text(sh.text_frame.paragraphs[0], '브랜드 캠페인이 만든 관심을 실질적인 상품 구매로 연결하는 국내 퍼포먼스 전략')
     log.append('p1 작업용 문구 교체')
 
+# ── 1-1. 6번 예상 성과 : 연 10억 믹스 기준 재산정 (한스킨_2027_10억_미디어믹스.xlsx 기준 시나리오)
+REP6 = {'연간 15억 원 기준의 예상 미디어 성과 및 구매 목표': '연간 10억 원 기준의 예상 미디어 성과 및 구매 목표',
+        '2.5억': '1.5억', '238만': '168만', '6.7만': '5.1만',
+        '(*연 15억 · 기준 시나리오)': '(* 연 10억 · 청구액 기준 (VAT 별도 · 수수료 포함) · 기준 시나리오, 인지 매체는 구매 산정 제외)'}
+for sh in walk(S[5].shapes):
+    if not sh.has_text_frame: continue
+    t = sh.text_frame.text.strip()
+    for para in sh.text_frame.paragraphs:
+        pt = para.text.strip()
+        if pt in REP6:
+            set_para_text(para, REP6[pt])
+        elif pt.startswith('노출 2.5억'):
+            set_para_text(para, '노출 1.5억 · 유입 168만 · 구매 5.1만 건 기준 시나리오, 집행 실적과 매체 단가에 따라 분기별 재산정')
+log.append('p6 10억 기준 재산정')
+
 # ── 2. 17번 tROAS 전환 기준
 for sh in find(S[16], lambda s: '월 전환 50건' in s.text_frame.text):
     for para in sh.text_frame.paragraphs:
