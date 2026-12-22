@@ -71,7 +71,7 @@ def grad(sh,c1,c2,ang=90):
     st[0].color.rgb=RGBColor.from_string(c1); st[0].position=0; st[1].color.rgb=RGBColor.from_string(c2); st[1].position=1.0
 s1=newslide("PERFORMANCE MEDIA · 06 네이버 검색 · OVERVIEW",
    [("상품광고 중심의 매출 확대",1),("와 ",0),("정교한 키워드 발굴",1),("을 통한 구매 수요 확보",0)],
-   "주력 상품의 판매 효율을 높이고 새로운 매출 상품을 발굴하는 한편, 키워드별 구매 수요까지 확보",65)
+   "기존 상품 DB를 활용한 쇼핑검색 · ADVoost로 자사몰 매출을 확대하고, 키워드별 구매 수요까지 확보",65)
 # 좌측 포트폴리오
 LX=0.5; LW=3.85
 T(s1,LX,1.78,LW,0.32,[("쇼핑검색 중심의 광고 포트폴리오",FB,BK)],14)
@@ -103,7 +103,7 @@ T(s1,RX+0.85,ry+2.98,RW-1.0,0.32,[("추가 구매 수요 확보",FB,P1)],13,PP_A
 CX=4.75; CW=4.95; cy=1.78; chh=4.6
 bk=R(s1,CX+0.1,cy+0.1,CW,chh,"F6C4D7",adj=0.04)
 c=R(s1,CX,cy,CW,chh,P1,adj=0.04); grad(c,"E0306D","F0679A",90)
-T(s1,CX,cy+0.28,CW,0.22,[("피드 연동형",FB,"FFE1EC")],9.5,PP_ALIGN.CENTER)
+T(s1,CX,cy+0.28,CW,0.22,[("상품 DB 활용형",FB,"FFE1EC")],9.5,PP_ALIGN.CENTER)
 T(s1,CX,cy+0.52,CW,0.5,[("상품광고",FB,"FFFFFF")],26,PP_ALIGN.CENTER)
 T(s1,CX,cy+1.1,CW,0.28,[("한스킨의 매출 성장 중심축",FB,"FFFFFF")],12,PP_ALIGN.CENTER)
 for k,(a_,b_) in enumerate([("쇼핑검색","주력 상품 매출 극대화"),("ADVoost 쇼핑","새로운 매출 상품 발굴")]):

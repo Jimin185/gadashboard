@@ -8,7 +8,7 @@ def line(s,x1,y1,x2,y2,col="C9C2C7",w=1.0,arrow=False):
     return c
 s=prs.slides.add_slide(prs.slide_layouts[6])
 T(s,0.5,0.41,9,0.18,[("PERFORMANCE MEDIA · 05 구글 · OVERVIEW",FB,P1)],9)
-T(s,0.5,0.62,12.33,0.52,[("구글 ",FB,BK2),("상품 데이터 연동",FB,P1),("을 기반으로 한스킨 공식몰 판매 접점 확대",FB,BK2)],24,anchor=MSO_ANCHOR.MIDDLE)
+T(s,0.5,0.62,12.33,0.52,[("구글 ",FB,BK2),("상품 데이터 활용",FB,P1),("을 기반으로 한스킨 공식몰 판매 접점 확대",FB,BK2)],24,anchor=MSO_ANCHOR.MIDDLE)
 T(s,0.5,1.17,12.33,0.3,[("브랜드 · 크리에이터 콘텐츠와 GMC 상품 피드를 활용하고, 고객 여정별 캠페인 운영을 통해 공식몰 구매 전환 확대",FR,SUBC)],12)
 bt="전체 퍼널"; bw=max(0.5,0.3+0.1*len(bt)); R(s,12.85-bw,0.38,bw,0.21,P1,adj=0.5,text=bt,size=7)
 T(s,0.5,7.08,6,0.2,[("HANSKIN · PERFORMANCE MEDIA PROPOSAL 2027",FR,LG)],7)
@@ -54,7 +54,7 @@ for k,(n,role,use,kpi,feed) in enumerate(camps):
 gx=CX0+(cw+cg); gw=2*cw+cg; gy=CY+CH+0.28
 R(s,gx,gy,gw,0.8,P1,adj=0.12)
 T(s,gx,gy+0.08,gw,0.2,[("COMMON BASE",FB,"FFD3E3")],8,PP_ALIGN.CENTER)
-T(s,gx,gy+0.25,gw,0.3,[("GMC 상품 데이터 연동",FB,"FFFFFF")],14,PP_ALIGN.CENTER)
+T(s,gx,gy+0.25,gw,0.3,[("GMC 상품 데이터 활용",FB,"FFFFFF")],14,PP_ALIGN.CENTER)
 T(s,gx,gy+0.54,gw,0.22,[("상품명 · 이미지 · 가격 · 재고 · 상품 ID",FR,"FFFFFF")],9,PP_ALIGN.CENTER)
 for k in (1,2):
     xc=CX0+k*(cw+cg)+cw/2
@@ -64,7 +64,7 @@ RX=LX+LW+0.3; RW=12.83-RX
 T(s,RX,1.68,RW,0.26,[("핵심 운영 전략",FB,BK)],12)
 line(s,RX,2.0,RX+RW,2.0,BK,1)
 strat=[("콘텐츠 자산의 광고 활용 확대","크리에이터 PPL 및 메타 검증 우수 소재를 YouTube · Demand Gen · PMax에 확장 활용",False),
-       ("GMC 기반 커머스 광고 활성화","공식몰 상품 DB 연동으로 무료 상품 노출 기회를 확보하고 상품 피드 기반 광고 확대",True),
+       ("GMC 기반 커머스 광고 활성화","GMC 연동 현황 점검 후 공식몰 상품 피드 기반 무료 노출 · 커머스 광고 활성화",True),
        ("구매 데이터 통합 학습 및 상품별 확장","초기 PMax 통합 운영, 제품군별 에셋 그룹 구성 및 구매 가치 데이터 축적 후 단계적 확장",False),
        ("검색 수요 별도 관리","브랜드 · 카테고리 검색광고를 분리 운영하고 PMax와의 검색 수요 중복 점검",False)]
 sy=2.12; sh_=0.98
