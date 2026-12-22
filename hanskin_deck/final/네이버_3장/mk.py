@@ -210,4 +210,6 @@ T(s3,11.9,y+0.18,1.0,0.36,[[("↑ 6단계",FB,P1)],[("POOL 반영",FR,GRAY)]],8,
 ids=list(sl); first=ids[0]; sl.remove(first); sl.append(first)
 for sl_ in prs.slides:
     for e in sl_._element.iter(qn('a:effectRef')): e.set('idx','0')
+    for p_ in sl_._element.iter(qn('a:p')):
+        for e in p_.findall(qn('a:endParaRPr')): p_.remove(e); p_.append(e)
 prs.save('한스킨_네이버운영전략_3장.pptx')

@@ -100,4 +100,6 @@ for k,st in enumerate(steps):
 for sh in s.shapes:
     if sh.shape_type==1 and sh.auto_shape_type in (MSO_SHAPE.CHEVRON,MSO_SHAPE.PENTAGON): sh.adjustments[0]=0.25
 for e in s._element.iter(qn('a:effectRef')): e.set('idx','0')
+for p_ in s._element.iter(qn('a:p')):
+    for e in p_.findall(qn('a:endParaRPr')): p_.remove(e); p_.append(e)
 prs.save('구글_판매형소재_확장.pptx')
